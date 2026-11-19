@@ -51,7 +51,7 @@ const label = now.toLocaleDateString("en-US", { month: "short", day: "numeric", 
 
 const store = JSON.parse(fs.readFileSync(SNAPSHOTS_PATH, "utf8"));
 if (store.snapshots.some(s => s.date === isoDate)) {
-  console.log(`Snapshot for ${isoDate} already exists — nothing to do.`);
+  console.log(`Snapshot for ${isoDate} already exists - nothing to do.`);
   process.exit(0);
 }
 

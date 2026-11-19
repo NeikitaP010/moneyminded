@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Performance — Portfolio &amp; Analysis · moneyminded</title>
+<title>Performance · moneyminded</title>
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -15,86 +15,61 @@
   </nav>
 
   <header class="masthead" style="padding-top:20px; border-bottom:none;">
-    <h1 class="title" style="font-size:clamp(28px,5vw,42px);">Performance vs. S&amp;P 500</h1>
-    <p class="tagline">Updated weekly. Starting value: $102,781.80 (July 2026).</p>
+    <h1 class="title" style="font-size:clamp(28px,5vw,42px);">Performance</h1>
+    <p class="tagline">My portfolio vs. the S&amp;P 500 since July 9, 2026.</p>
   </header>
 
-  <p class="section-label">Growth of $100 · Portfolio vs. S&amp;P 500</p>
   <div id="growthChart" class="chart"><span class="skeleton" style="display:block;height:300px;border-radius:var(--radius);"></span></div>
 
   <table class="ledger-table">
     <thead>
       <tr>
         <th>Week</th>
-        <th>Portfolio Value</th>
-        <th>Portfolio Return</th>
-        <th>S&amp;P 500 Return</th>
-        <th>Delta</th>
+        <th style="text-align:right">Value</th>
+        <th style="text-align:right">Portfolio</th>
+        <th style="text-align:right">S&amp;P 500</th>
+        <th style="text-align:right">Difference</th>
       </tr>
     </thead>
     <tbody>
       <tr id="liveRow">
-        <td>Live Now <span class="live-badge">● Live</span></td>
+        <td>Now</td>
         <td class="num" id="liveValue"><span class="skeleton skeleton--sm"></span></td>
         <td class="num" id="livePortfolioReturn"><span class="skeleton skeleton--sm"></span></td>
         <td class="num" id="liveSpxReturn"><span class="skeleton skeleton--sm"></span></td>
         <td class="num" id="liveDelta"><span class="skeleton skeleton--sm"></span></td>
       </tr>
       <tr>
-        <td>Week of Jul 9, 2026</td>
-        <td class="num">$102,781.80</td>
-        <td class="num">0.0%</td>
-        <td class="num">0.0%</td>
-        <td class="num">0.0%</td>
+        <td>Jul 30</td>
+        <td class="num">$103,423.54</td>
+        <td class="num pos">+0.62%</td>
+        <td class="num pos">+2.43%</td>
+        <td class="num neg">-1.81%</td>
       </tr>
       <tr>
-        <td>Week of Jul 16, 2026</td>
-        <td class="num">pending</td>
-        <td class="num">pending</td>
-        <td class="num">pending</td>
-        <td class="num">pending</td>
-      </tr>
-      <tr>
-        <td>Week of Jul 23, 2026</td>
+        <td>Jul 23</td>
         <td class="num">$100,812.73</td>
         <td class="num neg">-1.92%</td>
         <td class="num neg">-1.63%</td>
         <td class="num neg">-0.29%</td>
       </tr>
       <tr>
-        <td>Week of Jul 30, 2026</td>
-        <td class="num">$103,423.54</td>
-        <td class="num pos">+0.62%</td>
-        <td class="num pos">+2.43%</td>
-        <td class="num neg">-1.81%</td>
+        <td>Jul 9 (start)</td>
+        <td class="num">$102,781.80</td>
+        <td class="num">0.0%</td>
+        <td class="num">0.0%</td>
+        <td class="num">0.0%</td>
       </tr>
     </tbody>
   </table>
 
   <p class="post-body" style="color:var(--text-lo); font-size:14px;">
-    The "Live Now" row refreshes on every page load — unlike the fixed weekly
-    snapshots below it, it isn't a recorded data point. Week of Jul 9 is the
-    opening snapshot — day one, all eight positions bought
-    at once, so return is flat by definition. S&amp;P 500 closed at 7,543.64
-    that week. "Pending" rows fill in each following week. Once there are 3+
-    real data points, this table can be swapped for a simple line chart
-    (portfolio vs. benchmark) using the same numbers — the row structure above
-    is already shaped for that.
-  </p>
-
-  <p class="post-body" style="color:var(--text-lo); font-size:14px;">
-    <strong>How the columns are calculated:</strong> Portfolio Return = (current
-    value − $102,781.80) / $102,781.80. S&amp;P 500 Return = (current S&amp;P
-    level − 7,543.64) / 7,543.64. Delta = Portfolio Return − S&amp;P 500 Return.
-    The "Live Now" row uses SPY (an ETF tracking the S&amp;P 500) as a stand-in
-    for the index, since real-time index levels aren't available on the free
-    API tier — its S&amp;P 500 Return is (current SPY price − $751.16) / $751.16,
-    SPY's close on July 9, 2026.
+    The S&amp;P 500 is measured with SPY, a fund that tracks it.
   </p>
 
   <footer>
     <span><a href="../index.html">← Portfolio</a></span>
-    <span><a href="../holdings/index.html">View current holdings →</a></span>
+    <span><a href="../holdings/index.html">Holdings →</a></span>
   </footer>
 </div>
 

@@ -3,7 +3,7 @@
 // SPY_BASELINE, TRADES), so that file must be loaded first.
 //
 // TODO: if this site gets real traffic, move the key behind a small
-// server-side proxy or env var instead of shipping it in client-side JS —
+// server-side proxy or env var instead of shipping it in client-side JS -
 // fine for now since it's a free, read-only key on a low-traffic personal
 // project, but it is visible to anyone who views source.
 const FINNHUB_API_KEY = "d982uu9r01qng2nqb2v0d982uu9r01qng2nqb2vg";
@@ -47,7 +47,7 @@ function fetchQuote(symbol) {
 }
 
 // Basic financials (P/E, margins, 52-week range, beta, market cap, etc.).
-// Some fields may be absent on the free tier — callers should tolerate nulls.
+// Some fields may be absent on the free tier - callers should tolerate nulls.
 function fetchMetric(symbol) {
   const url = `${FINNHUB_BASE}/stock/metric?symbol=${encodeURIComponent(symbol)}&metric=all&token=${FINNHUB_API_KEY}`;
   return fetch(url)
@@ -106,7 +106,7 @@ function populateCardQuotes(quotes) {
   document.querySelectorAll(".live-quote").forEach(el => {
     const symbol = el.dataset.symbol;
     const q = quotes[symbol];
-    if (!q) { el.textContent = "unable to load live data"; return; }
+    if (!q) { el.textContent = "n/a"; return; }
     el.textContent = `Now: ${fmtUSD(q.c)} · ${fmtSigned(q.d)} (${fmtPct(q.dp)}) today`;
     el.classList.add(signClass(q.d));
   });
@@ -119,7 +119,7 @@ function populateSummary(quotes) {
 
   const symbols = Object.keys(STOCKS);
   if (symbols.some(s => !quotes[s])) {
-    totalEl.textContent = "unable to load live data";
+    totalEl.textContent = "n/a";
     gainEl.textContent = "";
     return;
   }
@@ -192,7 +192,7 @@ function renderBreakdownTable(quotes) {
     const totalGain = totalValue - totalCost;
     const dayBasis = totalValue - totalDay;
     const cells = anyMissing
-      ? `<td colspan="11">Totals unavailable — some live prices didn't load</td>`
+      ? `<td colspan="11">Totals unavailable. Some live prices didn't load</td>`
       : [
           `<td>Total</td>`,
           `<td class="num"></td>`,
@@ -229,7 +229,7 @@ function drawBreakdownBody() {
         <td class="num">${r.shares}</td>
         <td class="num">${fmtUSD(r.buy)}</td>
         <td class="num">${fmtUSD(r.cost)}</td>
-        <td class="num" colspan="7">unable to load live data</td>
+        <td class="num" colspan="7">Live prices didn't load.</td>
       </tr>`;
     }
     return `<tr>
@@ -262,8 +262,8 @@ function renderAllocation(quotes) {
 
   const symbols = Object.keys(STOCKS);
   if (symbols.some(s => !quotes[s])) {
-    if (posEl) posEl.textContent = "unable to load live data";
-    if (secEl) secEl.textContent = "unable to load live data";
+    if (posEl) posEl.textContent = "n/a";
+    if (secEl) secEl.textContent = "n/a";
     return;
   }
 
@@ -328,7 +328,7 @@ function populateLiveRow(portfolioValue, spyNow) {
   const deltaEl = document.getElementById("liveDelta");
 
   if (portfolioValue === null || spyNow === null) {
-    [valueEl, portEl, spxEl, deltaEl].forEach(el => { if (el) el.textContent = "unable to load live data"; });
+    [valueEl, portEl, spxEl, deltaEl].forEach(el => { if (el) el.textContent = "n/a"; });
     return;
   }
   const portReturn = ((portfolioValue - BASELINE_TOTAL) / BASELINE_TOTAL) * 100;
@@ -362,7 +362,7 @@ function renderGrowthChart(snaps, portfolioValue, spyNow) {
   }
 
   if (points.length < 2) {
-    el.innerHTML = `<p class="chart-note">Chart fills in as weekly snapshots accumulate — one data point so far. Live prices didn't load, so the “Now” point is hidden.</p>`;
+    el.innerHTML = `<p class="chart-note">Not enough data yet.</p>`;
     return;
   }
 
@@ -406,7 +406,7 @@ function renderGrowthChart(snaps, portfolioValue, spyNow) {
         <text x="${padL + 116}" y="${padT - 1}" class="chart-axis">S&amp;P 500 (SPY)</text>
       </g>
     </svg>
-    <p class="chart-note">Growth of $100 invested on ${base.label}. Both lines start at 100; the “Now” point updates live on each page load.</p>`;
+    <p class="chart-note">Growth of $100 since ${base.label}.</p>`;
 }
 
 // ---------- Thesis scorecard ----------
@@ -437,7 +437,7 @@ function initScorecard() {
   el.innerHTML = Object.entries(STOCKS).map(([symbol, s]) => {
     const st = SCORE_STATUS[s.status] || SCORE_STATUS.open;
     const verdict = s.status === "open"
-      ? "Tracking — bought Jul 9, 2026. Too early to judge; the verdict lands when the thesis is tested."
+      ? "Tracking. Bought Jul 9, 2026. Too early to judge; the verdict lands when the thesis is tested."
       : escapeHtml(s.lesson || "Resolved.");
     const lesson = s.lesson ? escapeHtml(s.lesson) : "Fills in once the thesis resolves.";
     return `
@@ -543,7 +543,7 @@ function initStockDetail() {
   setText("sdPosition", `${s.shares} sh @ ${fmtUSD(s.buy)} · cost basis ${fmtUSD(s.cost)}`);
   setText("sdThesis", s.thesis);
   setText("sdTake", s.take);
-  document.title = `${symbol} — ${s.name} · moneyminded`;
+  document.title = `${symbol} · ${s.name} · moneyminded`;
 
   // Live quote + position P&L.
   fetchQuote(symbol).then(q => {
@@ -554,21 +554,21 @@ function initStockDetail() {
     setText("sdValue", fmtUSD(value));
     setSigned("sdTotalGain", totalGain, `${fmtSigned(totalGain)} (${fmtPct((totalGain / s.cost) * 100)})`);
   }).catch(() => {
-    ["sdPrice", "sdDayChange", "sdValue", "sdTotalGain"].forEach(id => setText(id, "unable to load"));
+    ["sdPrice", "sdDayChange", "sdValue", "sdTotalGain"].forEach(id => setText(id, "n/a"));
   });
 
   // Key metrics.
   fetchMetric(symbol).then(m => {
     const hi = m["52WeekHigh"], lo = m["52WeekLow"];
-    setText("mRange", (hi != null && lo != null) ? `${fmtUSD(lo)} – ${fmtUSD(hi)}` : "—");
+    setText("mRange", (hi != null && lo != null) ? `${fmtUSD(lo)} – ${fmtUSD(hi)}` : "n/a");
     const pe = m.peTTM ?? m.peNormalizedAnnual;
-    setText("mPE", pe != null ? pe.toFixed(1) : "—");
-    setText("mMargin", m.netProfitMarginTTM != null ? `${m.netProfitMarginTTM.toFixed(1)}%` : "—");
-    setText("mBeta", m.beta != null ? m.beta.toFixed(2) : "—");
-    setText("mCap", m.marketCapitalization != null ? `$${(m.marketCapitalization / 1000).toFixed(1)}B` : "—");
-    setText("mYield", m.dividendYieldIndicatedAnnual != null ? `${m.dividendYieldIndicatedAnnual.toFixed(2)}%` : "—");
+    setText("mPE", pe != null ? pe.toFixed(1) : "n/a");
+    setText("mMargin", m.netProfitMarginTTM != null ? `${m.netProfitMarginTTM.toFixed(1)}%` : "n/a");
+    setText("mBeta", m.beta != null ? m.beta.toFixed(2) : "n/a");
+    setText("mCap", m.marketCapitalization != null ? `$${(m.marketCapitalization / 1000).toFixed(1)}B` : "n/a");
+    setText("mYield", m.dividendYieldIndicatedAnnual != null ? `${m.dividendYieldIndicatedAnnual.toFixed(2)}%` : "n/a");
   }).catch(() => {
-    ["mRange", "mPE", "mMargin", "mBeta", "mCap", "mYield"].forEach(id => setText(id, "—"));
+    ["mRange", "mPE", "mMargin", "mBeta", "mCap", "mYield"].forEach(id => setText(id, "n/a"));
   });
 
   // Recent news.
@@ -645,9 +645,9 @@ function renderDividends(metrics) {
     payers++;
     const income = dps * s.shares;
     totalIncome += income;
-    const curYield = typeof m.dividendYieldIndicatedAnnual === "number" ? pct(m.dividendYieldIndicatedAnnual) : "—";
+    const curYield = typeof m.dividendYieldIndicatedAnnual === "number" ? pct(m.dividendYieldIndicatedAnnual) : "n/a";
     const yoc = pct((income / s.cost) * 100);
-    const growth = typeof m.dividendGrowthRate5Y === "number" ? pct(m.dividendGrowthRate5Y) : "—";
+    const growth = typeof m.dividendGrowthRate5Y === "number" ? pct(m.dividendGrowthRate5Y) : "n/a";
     return `<tr>
       <td><a href="../holdings/stock.html?symbol=${sym}">${sym}</a></td>
       <td class="num">${s.shares}</td>
@@ -710,7 +710,7 @@ function paintReceived(el, list, lastChecked, error) {
   }
 
   if (!list.length) {
-    el.innerHTML = `<p class="post-body" style="color:var(--text-lo); font-size:14px;">No dividends received yet — the first payments will appear here as ex-dates pass. Positions opened Jul 9, 2026.</p>`;
+    el.innerHTML = `<p class="post-body" style="color:var(--text-lo); font-size:14px;">No dividends received yet. The first payments will appear here as ex-dates pass. Positions opened Jul 9, 2026.</p>`;
     return;
   }
 
@@ -796,7 +796,7 @@ function initTradeTool() {
     const prev = $("sellSymbol").value;
     $("sellSymbol").innerHTML = held.length
       ? held.map(s => `<option value="${s}">${s} · ${holdings[s]} sh</option>`).join("")
-      : `<option value="">— nothing to sell —</option>`;
+      : `<option value="">Nothing to sell</option>`;
     if (held.includes(prev)) $("sellSymbol").value = prev;
 
     // Pending list.
@@ -834,7 +834,7 @@ function initTradeTool() {
     if (!sym) return;
     fetchQuote(sym)
       .then(q => { $("buyPrice").value = q.c.toFixed(2); setMsg($("buyMsg"), `Live price for ${sym}: ${fmtUSD(q.c)}`, "ok"); })
-      .catch(() => setMsg($("buyMsg"), `Couldn't fetch a live price for ${sym} — check the ticker or enter the price manually.`, "error"));
+      .catch(() => setMsg($("buyMsg"), `Couldn't fetch a live price for ${sym}. Check the ticker or enter the price manually.`, "error"));
   });
 
   // Stage a sell.
@@ -895,7 +895,7 @@ function initTradeTool() {
     $("syncOutput").hidden = false;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(out)
-        .then(() => setMsg($("syncMsg"), "Copied to clipboard — export these with your reasoning to record them permanently.", "ok"))
+        .then(() => setMsg($("syncMsg"), "Copied to clipboard. Export these with your reasoning to record them permanently.", "ok"))
         .catch(() => setMsg($("syncMsg"), "Select the text below and copy it to record these trades permanently.", "ok"));
     } else {
       setMsg($("syncMsg"), "Select the text below and copy it to record these trades permanently.", "ok");

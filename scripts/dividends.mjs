@@ -7,7 +7,7 @@
 //
 // Design for observability: if Yahoo can't be reached / returns a broken
 // response for any holding, the script exits non-zero so the Action fails
-// loudly (email + auto-opened issue) and writes NOTHING — the data is never
+// loudly (email + auto-opened issue) and writes NOTHING - the data is never
 // corrupted. A quiet month with no new dividends is a normal success and just
 // advances "lastChecked". Requires Node 18+ (global fetch).
 //
@@ -77,17 +77,17 @@ for (const { symbol, shares } of POSITIONS) {
 }
 
 if (errors > 0) {
-  console.error(`Yahoo fetch failed for ${errors} holding(s). Nothing written — record manually and re-run.`);
+  console.error(`Yahoo fetch failed for ${errors} holding(s). Nothing written - record manually and re-run.`);
   process.exit(1);
 }
 
 // Sanity probe: MCD has paid a dividend every quarter for decades. If the feed
 // returns none over a 2-year window, Yahoo's dividend data is broken even though
-// the requests "succeeded" — fail loudly rather than silently logging nothing.
+// the requests "succeeded" - fail loudly rather than silently logging nothing.
 try {
   const probe = await fetchDividends("MCD", nowEpoch - 2 * 365 * 86400, nowEpoch);
   if (!probe.length) {
-    console.error("Sanity check failed: no MCD dividends found over 2 years — Yahoo's dividend feed looks broken. Nothing written.");
+    console.error("Sanity check failed: no MCD dividends found over 2 years - Yahoo's dividend feed looks broken. Nothing written.");
     process.exit(1);
   }
 } catch (err) {

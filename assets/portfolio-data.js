@@ -1,5 +1,5 @@
 // ============================================================
-// Portfolio data — single source of truth for the whole site.
+// Portfolio data: single source of truth for the whole site.
 // Add/adjust positions here and every page (holdings table,
 // allocation, performance chart, stock detail) updates from it.
 // ============================================================
@@ -28,7 +28,7 @@ const STOCKS = {
   SBUX: {
     name: "Starbucks", shares: 120, buy: 104.85, cost: 12582.00,
     sector: "Consumer Discretionary",
-    thesis: "New leadership's turnaround plan — store simplification, faster throughput — is a real re-rating case if it works.",
+    thesis: "New leadership is simplifying the stores and speeding up service. It's a real re-rating case if it works.",
     take: "The other turnaround bet, paired with NKE. Traffic trends have to stop slipping first; I'm treating the next earnings print as the first real checkpoint on the thesis.",
     risk: "Traffic keeps slipping and the turnaround stalls before it shows up in the numbers.",
     status: "open", lesson: "",
@@ -38,7 +38,7 @@ const STOCKS = {
     sector: "Consumer Discretionary",
     thesis: "Held as the comp for CMG and SBUX: a mature, franchise-heavy model that's a useful benchmark for unit economics.",
     take: "Deliberately the boring one. It's in the book so I can tell whether CMG and SBUX are actually outperforming a mature operator or just moving with the whole category.",
-    risk: "As the benchmark, the risk is that it simply moves with the category and tells me little — or quietly outperforms the turnaround bets I was more excited about.",
+    risk: "As the benchmark, the risk is that it simply moves with the category and tells me little, or quietly outperforms the turnaround bets I was more excited about.",
     status: "open", lesson: "",
   },
   AAPL: {
@@ -53,7 +53,7 @@ const STOCKS = {
     name: "Costco", shares: 14, buy: 941.03, cost: 13174.42,
     sector: "Consumer Staples",
     thesis: "Membership renewal rates and steady comps make this the “boring compounder” position.",
-    take: "The most expensive stock in the book by share price, which is what made it feel risky — but the business itself is about as stable as it gets. A running lesson in separating price from actual risk.",
+    take: "The most expensive stock in the book by share price, which is what made it feel risky, but the business itself is about as stable as it gets. A running lesson in separating price from actual risk.",
     risk: "A rich valuation priced for perfection leaves little margin for even a small stumble in comps or renewals.",
     status: "open", lesson: "",
   },
@@ -61,7 +61,7 @@ const STOCKS = {
     name: "Visa", shares: 36, buy: 358.46, cost: 12904.56,
     sector: "Financials",
     thesis: "Network-effect economics on payments volume, with very little direct credit risk.",
-    take: "A bet on the continued shift away from cash. Toll-booth economics — it takes a cut of volume without carrying the credit risk a lender would.",
+    take: "A bet on the continued shift away from cash. Toll-booth economics: it takes a cut of volume without carrying the credit risk a lender would.",
     risk: "Regulatory pressure on interchange fees, or a faster-than-expected shift to alternative payment rails that bypass the network.",
     status: "open", lesson: "",
   },
@@ -95,7 +95,7 @@ const SPY_BASELINE = 751.16;
 // automatically each week by the scheduled GitHub Action (scripts/snapshot.mjs)
 // and read by the growth chart. Nothing to edit here.
 
-// Trade journal — every buy/sell with the reasoning behind it, newest first
+// Trade journal: every buy/sell with the reasoning behind it, newest first
 // on the page. Append a line per trade; action is "BUY" or "SELL". This is the
 // dated decision record; the holdings page is the current snapshot.
 const TRADES = [
@@ -106,13 +106,13 @@ const TRADES = [
   { date: "2026-07-09", action: "BUY", symbol: "SBUX", shares: 120, price: 104.85,
     rationale: "The second turnaround bet, paired with NKE. Entered on the new-leadership store-simplification plan; the thesis hinges on traffic trends stabilizing first." },
   { date: "2026-07-09", action: "BUY", symbol: "MCD", shares: 46, price: 274.57,
-    rationale: "Bought deliberately as the mature comp for CMG and SBUX — a benchmark to judge whether the turnaround names are actually outperforming or just moving with the category." },
+    rationale: "Bought deliberately as the mature comp for CMG and SBUX, a benchmark to judge whether the turnaround names are actually outperforming or just moving with the category." },
   { date: "2026-07-09", action: "BUY", symbol: "AAPL", shares: 43, price: 306.45,
     rationale: "The large-cap stability anchor. Entered for the services-margin story and to dampen the swings from the turnaround positions, not for a near-term catalyst." },
   { date: "2026-07-09", action: "BUY", symbol: "COST", shares: 14, price: 941.03,
     rationale: "The 'boring compounder.' Bought for membership-renewal stability; noted at entry that the high share price made it feel riskier than the business actually is." },
   { date: "2026-07-09", action: "BUY", symbol: "V", shares: 36, price: 358.46,
-    rationale: "A bet on the secular shift away from cash — toll-booth economics on payment volume with very little direct credit risk." },
+    rationale: "A bet on the secular shift away from cash. Toll-booth economics on payment volume with very little direct credit risk." },
   { date: "2026-07-09", action: "BUY", symbol: "DIS", shares: 130, price: 97.18,
     rationale: "The highest-conviction, highest-risk pick. Bought on the streaming-profitability inflection plus parks pricing power, aware it's the hardest of the eight to model cleanly." },
 ];
