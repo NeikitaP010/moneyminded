@@ -560,7 +560,7 @@ function initStockDetail() {
   // Key metrics.
   fetchMetric(symbol).then(m => {
     const hi = m["52WeekHigh"], lo = m["52WeekLow"];
-    setText("mRange", (hi != null && lo != null) ? `${fmtUSD(lo)} – ${fmtUSD(hi)}` : "n/a");
+    setText("mRange", (hi != null && lo != null) ? `${fmtUSD(lo)} to ${fmtUSD(hi)}` : "n/a");
     const pe = m.peTTM ?? m.peNormalizedAnnual;
     setText("mPE", pe != null ? pe.toFixed(1) : "n/a");
     setText("mMargin", m.netProfitMarginTTM != null ? `${m.netProfitMarginTTM.toFixed(1)}%` : "n/a");
