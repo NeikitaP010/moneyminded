@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio · Money Minded</title>
-<meta name="claude:search" content="The Portfolio page of Money Minded, a high school student investing site by Neikita Pol. It shows a simulated eight-stock paper portfolio started July 2026: a four-metric summary (invested, current value, price return, S&P 500 return) and a holdings table with ticker, buy price, current price, gain or loss, and a one-line question she is watching. Rows expand to reveal purchase details and her investment notes. Below is a small watchlist of two companies she is researching. Prices update daily from an automated feed. Clean, light, forest-green accents.">
+<meta name="claude:search" content="The Portfolio page of Money Minded, a high school student investing site by Neikita Pol. It shows a simulated eight-stock paper portfolio started July 2026: a four-metric summary (invested, current value, price return, S&P 500 return) and a holdings table with ticker, buy price, current price, gain or loss, and a one-line question she is watching. Rows expand to reveal purchase details and her reasoning (why she invested, what could go wrong, what would change her mind). Below is a watchlist of two companies she is researching, Microsoft and Nvidia, also expandable. Prices update daily from an automated feed. Clean, light, forest-green accents.">
 <meta name="description" content="Neikita Pol's simulated eight-stock paper portfolio and a short watchlist: holdings, performance against the S&P 500, and the reasoning behind each position.">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -62,46 +62,61 @@
 const HOLDINGS = [
   {sym:"CMG", name:"Chipotle", shares:365, buy:34.60, cost:12629.00,
    watch:"Can it raise prices without losing customers?",
-   why:"New-store throughput (Chipotlanes) and pricing power without discounting keep unit economics ahead of the rest of fast casual.",
-   risk:"Decelerating revenue growth turns out to be a new, lower baseline rather than a temporary reset.",
-   change:"If the recent slowdown in revenue growth proves to be a new, lower baseline rather than a temporary reset."},
+   why:"I wanted to test Chipotle's pricing power: whether it can keep raising prices without driving customers away. The real test is transactions and average spend per order, not just total revenue. Its Chipotlanes could also help new restaurants serve more people and protect margins.",
+   risk:"If higher prices start pushing customers away, transactions slow down even if each order is larger, and growth stalls.",
+   change:"If transaction growth keeps weakening over several quarters while price increases carry the revenue, I'd take that as pricing power fading and reassess."},
   {sym:"NKE", name:"Nike", shares:290, buy:42.78, cost:12406.20,
    watch:"Can Nike recover sales without relying on discounts?",
-   why:"Direct-to-consumer mix shift and inventory normalization set up a margin-recovery story.",
-   risk:"China demand stays weak, or the inventory reset takes far longer than a couple of quarters to reach margins.",
-   change:"If another couple of quarters pass and the inventory reset still hasn't reached margins."},
+   why:"Nike has struggled, but selling more directly through its own stores and app, and clearing out excess inventory, could rebuild its gross margins. I'm particularly interested in whether Nike can recover sales in China.",
+   risk:"China demand stays weak, or the inventory cleanup takes far longer than expected to reach margins.",
+   change:"If another couple of quarters pass and gross margins still aren't recovering, the turnaround probably isn't working."},
   {sym:"SBUX", name:"Starbucks", shares:120, buy:106.41, cost:12769.20,
    watch:"Are customers coming back?",
-   why:"New leadership is simplifying the stores and speeding up service. It's a real re-rating case if it works.",
-   risk:"Traffic keeps slipping and the turnaround stalls before it shows up in the numbers.",
-   change:"If store traffic is still slipping by the next earnings checkpoint."},
+   why:"New leadership's \u201cBack to Starbucks\u201d plan aimed to simplify the menu and stores and speed up service. I thought if it worked, customer visits and the stock could recover.",
+   risk:"The improvement stalls and customers stop coming back before the improvements last long enough to make a difference.",
+   change:"So far the latest results show signs of improvement, with recent comparable-sales and transaction growth. I'd reassess if that momentum reverses and transactions start shrinking again."},
   {sym:"MCD", name:"McDonald's", shares:46, buy:276.49, cost:12718.54,
    watch:"Will customers stay loyal as prices rise?",
-   why:"Held as the comp for CMG and SBUX: a mature, franchise-heavy model that's a useful benchmark for unit economics.",
-   risk:"As the benchmark, it simply moves with the category and tells me little, or quietly outperforms the turnaround bets I was more excited about."},
+   why:"I bought McDonald's as a steady comparison for Chipotle and Starbucks. It's large and established, so it helps me judge whether my riskier restaurant bets are genuinely outperforming or just moving with the industry.",
+   risk:"Affordability is a real pressure: if value customers feel prices are too high, visits can decline. As a benchmark, it could also just track the industry and teach me little, or quietly beat the turnaround bets I was more excited about.",
+   change:"I'd reconsider it as my benchmark if it started moving for reasons specific to McDonald's, like a sustained drop in customer visits, rather than tracking the industry."},
   {sym:"AAPL", name:"Apple", shares:43, buy:316.22, cost:13597.46,
    watch:"Can services keep growing if iPhone sales slow down?",
-   why:"Services keep expanding operating margin even as hardware growth flattens.",
-   risk:"Hardware growth flattens faster than services margin can offset, or regulation pressures the services business."},
+   why:"I wanted to understand how Apple could keep growing even if people started replacing their iPhones less frequently. Its high-margin Services business (the App Store, iCloud, subscriptions) was one of the reasons I was interested. It's also one of the more established companies in my portfolio.",
+   risk:"If iPhone sales did slow, Services growth might not be enough to offset it, or regulation could force App Store changes that hurt Services revenue.",
+   change:"If Services growth stalls, or a regulatory change meaningfully cuts App Store revenue, the main reason I own it weakens."},
   {sym:"COST", name:"Costco", shares:14, buy:912.97, cost:12781.58,
    watch:"Will members keep renewing?",
-   why:"Membership renewal rates and steady comps make this the \u201cboring compounder\u201d position.",
-   risk:"A rich valuation priced for perfection leaves little margin for even a small stumble in comps or renewals."},
+   why:"Costco earns much of its profit from membership fees, and renewal rates are very high, which makes it unusually steady. It was also my most expensive stock per share, which taught me that a high share price doesn't necessarily mean high risk.",
+   risk:"Investors already expect a lot from Costco, so even a small slip in renewals or comparable sales could knock the stock down.",
+   change:"If the renewal rate falls or comparable sales slow, the \u201csteady and reliable\u201d part of my reasoning stops holding, and the high valuation gets harder to justify."},
   {sym:"V", name:"Visa", shares:36, buy:348.20, cost:12535.20,
    watch:"Can digital payments keep growing despite new competitors?",
-   why:"Network-effect economics on payments volume, with very little direct credit risk.",
-   risk:"Regulatory pressure on interchange fees, or a faster shift to payment rails that bypass the network."},
+   why:"Visa runs one of the networks that move card payments, and earns fees for processing and for access to that network, without lending money or taking the risk that borrowers don't repay. (It doesn't collect the interchange fees that flow between banks.) As people shift from cash to cards, that fee-based volume should keep growing.",
+   risk:"Regulators cap the fees Visa can charge, or new payment systems let people pay in ways that bypass its network.",
+   change:"If alternative networks start taking real market share, or new rules cut Visa's processing and network fees, the growth story weakens."},
   {sym:"DIS", name:"Disney", shares:130, buy:96.17, cost:12502.10,
    watch:"Can streaming become consistently profitable?",
-   why:"Streaming profitability inflection plus parks pricing power make the bull case.",
-   risk:"The streaming profitability inflection slips, and content-spend cycles keep segment economics hard to model."},
+   why:"I thought Disney's streaming (Disney+ and Hulu) was close to turning consistently profitable after years of losses, and its theme parks have strong pricing power. The combination looked like a turnaround.",
+   risk:"Heavy spending on new shows and movies eats into streaming profit, and the changing cost of producing movies and shows makes the segment's earnings hard to predict.",
+   change:"Disney has shown that streaming can be profitable. I'm now interested in whether it can maintain that profitability while continuing to invest in new content. I'd reassess if rising costs begin to hurt the overall entertainment business. (Disney has also said it will stop reporting streaming profit on its own, so I'll watch the entertainment segment overall.)"},
 ];
 const INVESTED = 101939.28;
 
 const WATCHLIST = [
-  {sym:"MSFT", name:"Microsoft", watch:"Can Microsoft turn its AI spending into sustainable profits?"},
-  {sym:"NVDA", name:"NVIDIA", watch:"Can demand for AI chips keep growing as competition increases?"},
+  {sym:"MSFT", name:"Microsoft",
+   watch:"Can Microsoft turn its AI spending into sustainable profits?",
+   interested:"Microsoft is spending enormous amounts building AI data centers. I want to understand whether that turns into durable, high-margin profit through Azure and Copilot, or just raises costs.",
+   concern:"The capital spending on AI infrastructure could outpace the profit it generates, at least for a while.",
+   consider:"Clear evidence that AI products are driving sustained revenue and margin growth that justifies the spending."},
+  {sym:"NVDA", name:"NVIDIA",
+   watch:"Can demand for AI chips keep growing as competition increases?",
+   interested:"NVIDIA's chips power most AI computing right now, so it sits at the center of the AI build-out.",
+   concern:"Competition is rising, and a slowdown in AI infrastructure spending would hit it hard, since so much of its growth leans on a few big customers.",
+   consider:"Signs it can stay ahead of competitors, in demand, software (CUDA), and margins, even as competition grows."},
 ];
+
+const CRIT_DATE = "December 2026";
 
 const money = n => "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const signMoney = n => (n>=0?"+":"\u2212")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -115,6 +130,19 @@ async function loadQuotes(){
     const j = await r.json();
     return {prices:j.prices||{}, asOf:j.asOf||null, base:j.spyBaseline||751.71};
   }catch(e){ return {prices:{}, asOf:null, base:751.71}; }
+}
+
+function wireExpand(tbody){
+  tbody.querySelectorAll(".rowbtn").forEach(btn=>{
+    const toggle=()=>{
+      const d=tbody.querySelector(`.detail[data-d="${btn.dataset.i}"]`);
+      const open=d.classList.toggle("show");
+      btn.classList.toggle("open",open);
+      btn.setAttribute("aria-expanded",open);
+    };
+    btn.addEventListener("click",toggle);
+    btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  });
 }
 
 function render(prices, asOf, spyBase){
@@ -137,7 +165,6 @@ function render(prices, asOf, spyBase){
     const glTxt = r.have ? `<span class="${cls(r.gl)}">${signMoney(r.gl)} (${pct(r.glp)})</span>` : "<span class='pend'>&mdash;</span>";
     const weight = (r.have && curTotal>0) ? pct(r.mv/curTotal*100).replace("+","")
                                           : pct(h.cost/INVESTED*100).replace("+","")+" (at cost)";
-    const changeBlock = h.change ? `<div class="note-h">What would change my mind</div><p class="note-p">${h.change}</p>` : "";
     return `
     <tr class="row rowbtn" data-i="${r.i}" role="button" tabindex="0" aria-expanded="false">
       <td class="cocell"><span class="caret">&#9656;</span> <span class="co">${h.name}</span></td>
@@ -159,22 +186,30 @@ function render(prices, asOf, spyBase){
       </div>
       <div class="note-h">Why I invested</div><p class="note-p">${h.why}</p>
       <div class="note-h">What could go wrong</div><p class="note-p">${h.risk}</p>
-      ${changeBlock}
+      <div class="note-h">What would change my mind <span class="note-date">&middot; ${CRIT_DATE}</span></div><p class="note-p">${h.change}</p>
     </td></tr>`;
   }).join("");
+  wireExpand(body);
 
-  // Watchlist (excluded from portfolio value and returns)
+  // Watchlist (expandable; excluded from portfolio value and returns)
   const wl = document.getElementById("wlbody");
-  wl.innerHTML = WATCHLIST.map(w=>{
+  wl.innerHTML = WATCHLIST.map((w,i)=>{
     const q = prices[w.sym];
     const cur = typeof q === "number" ? money(q) : "<span class='pend'>&mdash;</span>";
-    return `<tr class="row">
-      <td class="cocell"><span class="co">${w.name}</span></td>
+    return `
+    <tr class="row rowbtn" data-i="${i}" role="button" tabindex="0" aria-expanded="false">
+      <td class="cocell"><span class="caret">&#9656;</span> <span class="co">${w.name}</span></td>
       <td><span class="tk">${w.sym}</span></td>
       <td class="num" data-label="Current">${cur}</td>
       <td class="watch">${w.watch}</td>
-    </tr>`;
+    </tr>
+    <tr class="detail" data-d="${i}"><td colspan="4">
+      <div class="note-h">Why I'm interested</div><p class="note-p">${w.interested}</p>
+      <div class="note-h">What concerns me</div><p class="note-p">${w.concern}</p>
+      <div class="note-h">What would make me consider investing <span class="note-date">&middot; ${CRIT_DATE}</span></div><p class="note-p">${w.consider}</p>
+    </td></tr>`;
   }).join("");
+  wireExpand(wl);
 
   const u = document.getElementById("updated");
   if(allHave){
@@ -189,17 +224,6 @@ function render(prices, asOf, spyBase){
     u.textContent = "Prices as of "+(asOf||"last close")+", updated daily after market close."+(stale?" Showing last verified prices (update delayed).":"");
     if(stale) u.classList.add("stale");
   }
-
-  body.querySelectorAll(".rowbtn").forEach(btn=>{
-    const toggle=()=>{
-      const d=body.querySelector(`.detail[data-d="${btn.dataset.i}"]`);
-      const open=d.classList.toggle("show");
-      btn.classList.toggle("open",open);
-      btn.setAttribute("aria-expanded",open);
-    };
-    btn.addEventListener("click",toggle);
-    btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
-  });
 }
 
 loadQuotes().then(({prices,asOf,base})=>render(prices,asOf,base));
