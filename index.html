@@ -3,79 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>moneyminded · Neikita Pol</title>
-<meta name="description" content="Investing notes by Neikita Pol.">
-<link rel="stylesheet" href="assets/style.css">
+<title>Money Minded</title>
+<meta name="claude:search" content="Money Minded is a high school student's personal investing website by Neikita Pol. This is the Articles landing page: a short intro and a reverse-chronological list of her published articles, each with a date, clickable title, and one-line description, opening on its own page. Clean, minimal, single-column, white with forest-green accents, like a student portfolio or personal finance blog. Separate Portfolio and About pages sit in the nav.">
+<meta name="description" content="Investing notes by Neikita Pol. Articles on valuing businesses, making investment decisions, and recognizing when she's wrong.">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Money Minded</a>
+  <p class="site-sub">Investing notes by Neikita Pol.</p>
+  <nav class="mainnav">
+    <a href="/" class="active">Articles</a>
+    <a href="/portfolio/">Portfolio</a>
+    <a href="/about/">About</a>
+  </nav>
+</div></header>
 
-<div class="ticker">
-  <div class="ticker__track" id="tickerTrack"></div>
-</div>
+<main><div class="wrap">
+  <p class="page-intro">I'm Neikita, a high school junior learning how to value businesses, make investment decisions, and recognize when I'm wrong.</p>
 
-<div class="wrap">
-  <header class="masthead">
-    <h1 class="title">moneyminded</h1>
-    <p class="tagline">Investing notes by Neikita Pol.</p>
-    <nav class="crumbs" style="margin-top:18px;"><a href="about/index.html">About</a> &nbsp;&nbsp; <a href="plan/index.html">Plan</a></nav>
-  </header>
-
-  <div class="ledger">
-    <a class="entry" href="project-1-portfolio/index.html">
-      <span class="entry__num">01</span>
-      <span class="entry__body">
-        <h2>Portfolio</h2>
-        <p>A $100k paper portfolio tracked against the S&amp;P 500.</p>
-      </span>
-      <span class="entry__status status-active">Active</span>
-    </a>
-
-    <a class="entry" href="project-2-competitions/index.html">
-      <span class="entry__num">02</span>
-      <span class="entry__body">
-        <h2>Competitions</h2>
-        <p>Wharton Global Youth and the SIFMA Stock Market Game.</p>
-      </span>
-      <span class="entry__status status-upcoming">2026-27</span>
-    </a>
-
-    <a class="entry" href="project-3-club/index.html">
-      <span class="entry__num">03</span>
-      <span class="entry__body">
-        <h2>Finance Club</h2>
-        <p>Starting a finance club at school.</p>
-      </span>
-      <span class="entry__status status-future">11th grade</span>
-    </a>
-
-    <a class="entry" href="project-4-retrospective/index.html">
-      <span class="entry__num">04</span>
-      <span class="entry__body">
-        <h2>Retrospective</h2>
-        <p>Looking back after two years.</p>
-      </span>
-      <span class="entry__status status-future">2027</span>
-    </a>
+  <p class="sec-label">Articles</p>
+  <div class="article-item">
+    <div class="date">July 2026</div>
+    <h3><a href="/articles/why-im-testing-my-reasoning-not-my-returns/">Why I'm Testing My Reasoning, Not My Returns</a></h3>
+    <p>I started a paper portfolio with eight companies and three questions I wanted to answer. Here's how I plan to evaluate my investment decisions.</p>
   </div>
-</div>
+</div></main>
 
-<script>
-  const holdings = [
-    { t: "CMG", chg: "+2.1%", up: true },
-    { t: "NKE", chg: "-0.8%", up: false },
-    { t: "SBUX", chg: "+1.4%", up: true },
-    { t: "MCD", chg: "+0.5%", up: true },
-    { t: "AAPL", chg: "+0.3%", up: true },
-    { t: "COST", chg: "-1.1%", up: false },
-    { t: "V", chg: "+0.6%", up: true },
-    { t: "DIS", chg: "-0.4%", up: false },
-  ];
-  const track = document.getElementById('tickerTrack');
-  const row = holdings.map(h =>
-    `<span><b>${h.t}</b><span class="${h.up ? 'up' : 'down'}">${h.chg}</span></span>`
-  ).join('');
-  track.innerHTML = row + row;
-</script>
-
+<footer class="site-foot"><div class="wrap">
+  Simulated portfolio for educational purposes only. Nothing here constitutes investment advice.<br>
+  &copy; 2026 Money Minded &middot; Neikita Pol
+</div></footer>
 </body>
 </html>

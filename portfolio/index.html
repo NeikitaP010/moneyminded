@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio · Money Minded</title>
+<meta name="claude:search" content="The Portfolio page of Money Minded, a high school student investing site by Neikita Pol. It shows a simulated eight-stock paper portfolio started July 2026: a four-metric summary (invested, current value, price return, S&P 500 return) and a holdings table with ticker, buy price, current price, gain or loss, and a one-line question she is watching. Rows expand to reveal purchase details and her investment notes. Below is a small watchlist of two companies she is researching. Prices update daily from an automated feed. Clean, light, forest-green accents.">
+<meta name="description" content="Neikita Pol's simulated eight-stock paper portfolio and a short watchlist: holdings, performance against the S&P 500, and the reasoning behind each position.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Money Minded</a>
+  <p class="site-sub">Investing notes by Neikita Pol.</p>
+  <nav class="mainnav">
+    <a href="/">Articles</a>
+    <a href="/portfolio/" class="active">Portfolio</a>
+    <a href="/about/">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1 class="pf-title">My Portfolio</h1>
+  <p class="pf-sub">Simulated portfolio &middot; Started July 9, 2026</p>
+  <p class="pf-intro">I started this portfolio to understand how businesses perform and whether my reasons for investing in them hold up over time.</p>
+
+  <div class="summary">
+    <div class="metric"><span class="mlabel">Invested</span><span class="mval">$101,939.28</span></div>
+    <div class="metric"><span class="mlabel">Current Value</span><span class="mval" id="s-current">&mdash;</span></div>
+    <div class="metric"><span class="mlabel">Price Return</span><span class="mval" id="s-return">&mdash;</span></div>
+    <div class="metric"><span class="mlabel">S&amp;P 500 (SPY)</span><span class="mval" id="s-spy">&mdash;</span></div>
+  </div>
+
+  <table class="pf">
+    <thead><tr>
+      <th>Company</th><th>Ticker</th>
+      <th class="num">Bought at</th><th class="num">Current</th><th class="num">Gain/Loss</th>
+      <th class="watchcol">What I'm watching</th>
+    </tr></thead>
+    <tbody id="pfbody"></tbody>
+  </table>
+  <p class="updated" id="updated">Prices update daily after market close. Awaiting first update.</p>
+  <p class="updated">Each holding is simulated as a purchase at that stock's closing price on July 9, 2026 (the start date), with fixed share counts. Benchmark: S&amp;P 500 (SPY), measured over the same period from its July 9, 2026 close of $751.71. Portfolio and benchmark returns reflect price changes only. Both calculations exclude dividends.</p>
+
+  <h2 class="sec watchlist-head">My Watchlist</h2>
+  <p class="pf-intro">Companies I'm researching before deciding whether to invest. They are not part of the portfolio above and are excluded from its value and returns.</p>
+  <table class="pf">
+    <thead><tr>
+      <th>Company</th><th>Ticker</th><th class="num">Current</th><th class="watchcol">What I'm watching</th>
+    </tr></thead>
+    <tbody id="wlbody"></tbody>
+  </table>
+</div></main>
+
+<footer class="site-foot"><div class="wrap">
+  Simulated portfolio for educational purposes only. Nothing here constitutes investment advice.<br>
+  &copy; 2026 Money Minded &middot; Neikita Pol
+</div></footer>
+
+<script>
+// Eight holdings. Buy price = verified July 9, 2026 closing price; cost = shares x buy.
+const HOLDINGS = [
+  {sym:"CMG", name:"Chipotle", shares:365, buy:34.60, cost:12629.00,
+   watch:"Can it raise prices without losing customers?",
+   why:"New-store throughput (Chipotlanes) and pricing power without discounting keep unit economics ahead of the rest of fast casual.",
+   risk:"Decelerating revenue growth turns out to be a new, lower baseline rather than a temporary reset.",
+   change:"If the recent slowdown in revenue growth proves to be a new, lower baseline rather than a temporary reset."},
+  {sym:"NKE", name:"Nike", shares:290, buy:42.78, cost:12406.20,
+   watch:"Can Nike recover sales without relying on discounts?",
+   why:"Direct-to-consumer mix shift and inventory normalization set up a margin-recovery story.",
+   risk:"China demand stays weak, or the inventory reset takes far longer than a couple of quarters to reach margins.",
+   change:"If another couple of quarters pass and the inventory reset still hasn't reached margins."},
+  {sym:"SBUX", name:"Starbucks", shares:120, buy:106.41, cost:12769.20,
+   watch:"Are customers coming back?",
+   why:"New leadership is simplifying the stores and speeding up service. It's a real re-rating case if it works.",
+   risk:"Traffic keeps slipping and the turnaround stalls before it shows up in the numbers.",
+   change:"If store traffic is still slipping by the next earnings checkpoint."},
+  {sym:"MCD", name:"McDonald's", shares:46, buy:276.49, cost:12718.54,
+   watch:"Will customers stay loyal as prices rise?",
+   why:"Held as the comp for CMG and SBUX: a mature, franchise-heavy model that's a useful benchmark for unit economics.",
+   risk:"As the benchmark, it simply moves with the category and tells me little, or quietly outperforms the turnaround bets I was more excited about."},
+  {sym:"AAPL", name:"Apple", shares:43, buy:316.22, cost:13597.46,
+   watch:"Can services keep growing if iPhone sales slow down?",
+   why:"Services keep expanding operating margin even as hardware growth flattens.",
+   risk:"Hardware growth flattens faster than services margin can offset, or regulation pressures the services business."},
+  {sym:"COST", name:"Costco", shares:14, buy:912.97, cost:12781.58,
+   watch:"Will members keep renewing?",
+   why:"Membership renewal rates and steady comps make this the \u201cboring compounder\u201d position.",
+   risk:"A rich valuation priced for perfection leaves little margin for even a small stumble in comps or renewals."},
+  {sym:"V", name:"Visa", shares:36, buy:348.20, cost:12535.20,
+   watch:"Can digital payments keep growing despite new competitors?",
+   why:"Network-effect economics on payments volume, with very little direct credit risk.",
+   risk:"Regulatory pressure on interchange fees, or a faster shift to payment rails that bypass the network."},
+  {sym:"DIS", name:"Disney", shares:130, buy:96.17, cost:12502.10,
+   watch:"Can streaming become consistently profitable?",
+   why:"Streaming profitability inflection plus parks pricing power make the bull case.",
+   risk:"The streaming profitability inflection slips, and content-spend cycles keep segment economics hard to model."},
+];
+const INVESTED = 101939.28;
+
+const WATCHLIST = [
+  {sym:"MSFT", name:"Microsoft", watch:"Can Microsoft turn its AI spending into sustainable profits?"},
+  {sym:"NVDA", name:"NVIDIA", watch:"Can demand for AI chips keep growing as competition increases?"},
+];
+
+const money = n => "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const signMoney = n => (n>=0?"+":"\u2212")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct = n => (n>=0?"+":"")+n.toFixed(2)+"%";
+const cls = n => n>=0?"pos":"neg";
+
+async function loadQuotes(){
+  try{
+    const r = await fetch("/assets/quotes.json",{cache:"no-store"});
+    if(!r.ok) throw 0;
+    const j = await r.json();
+    return {prices:j.prices||{}, asOf:j.asOf||null, base:j.spyBaseline||751.71};
+  }catch(e){ return {prices:{}, asOf:null, base:751.71}; }
+}
+
+function render(prices, asOf, spyBase){
+  const body = document.getElementById("pfbody");
+  let curTotal = 0;
+  const rows = HOLDINGS.map((h,i)=>{
+    const q = prices[h.sym];
+    const have = typeof q === "number";
+    const mv = have ? q*h.shares : null;
+    if(have) curTotal += mv;
+    const gl = have ? mv - h.cost : null;
+    const glp = have ? gl/h.cost*100 : null;
+    return {h,i,have,q,mv,gl,glp};
+  });
+  const allHave = rows.every(r=>r.have);
+
+  body.innerHTML = rows.map(r=>{
+    const h=r.h;
+    const curTxt = r.have ? money(r.q) : "<span class='pend'>&mdash;</span>";
+    const glTxt = r.have ? `<span class="${cls(r.gl)}">${signMoney(r.gl)} (${pct(r.glp)})</span>` : "<span class='pend'>&mdash;</span>";
+    const weight = (r.have && curTotal>0) ? pct(r.mv/curTotal*100).replace("+","")
+                                          : pct(h.cost/INVESTED*100).replace("+","")+" (at cost)";
+    const changeBlock = h.change ? `<div class="note-h">What would change my mind</div><p class="note-p">${h.change}</p>` : "";
+    return `
+    <tr class="row rowbtn" data-i="${r.i}" role="button" tabindex="0" aria-expanded="false">
+      <td class="cocell"><span class="caret">&#9656;</span> <span class="co">${h.name}</span></td>
+      <td><span class="tk">${h.sym}</span></td>
+      <td class="num" data-label="Bought at">${money(h.buy)}</td>
+      <td class="num" data-label="Current">${curTxt}</td>
+      <td class="num" data-label="Gain/Loss">${glTxt}</td>
+      <td class="watch">${h.watch}</td>
+    </tr>
+    <tr class="detail" data-d="${r.i}"><td colspan="6">
+      <div class="dgrid">
+        <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+        <span class="dk">Shares</span><span class="dv">${h.shares}</span>
+        <span class="dk">Purchase price</span><span class="dv">${money(h.buy)}</span>
+        <span class="dk">Original investment</span><span class="dv">${money(h.cost)}</span>
+        <span class="dk">Current market value</span><span class="dv">${r.have?money(r.mv):"&mdash;"}</span>
+        <span class="dk">Dollar gain/loss</span><span class="dv ${r.have?cls(r.gl):""}">${r.have?signMoney(r.gl):"&mdash;"}</span>
+        <span class="dk">Portfolio weight</span><span class="dv">${weight}</span>
+      </div>
+      <div class="note-h">Why I invested</div><p class="note-p">${h.why}</p>
+      <div class="note-h">What could go wrong</div><p class="note-p">${h.risk}</p>
+      ${changeBlock}
+    </td></tr>`;
+  }).join("");
+
+  // Watchlist (excluded from portfolio value and returns)
+  const wl = document.getElementById("wlbody");
+  wl.innerHTML = WATCHLIST.map(w=>{
+    const q = prices[w.sym];
+    const cur = typeof q === "number" ? money(q) : "<span class='pend'>&mdash;</span>";
+    return `<tr class="row">
+      <td class="cocell"><span class="co">${w.name}</span></td>
+      <td><span class="tk">${w.sym}</span></td>
+      <td class="num" data-label="Current">${cur}</td>
+      <td class="watch">${w.watch}</td>
+    </tr>`;
+  }).join("");
+
+  const u = document.getElementById("updated");
+  if(allHave){
+    const ret=(curTotal-INVESTED)/INVESTED*100;
+    document.getElementById("s-current").textContent=money(curTotal);
+    const rE=document.getElementById("s-return");rE.textContent=pct(ret);rE.classList.add(cls(ret));
+    if(typeof prices.SPY==="number"){
+      const spyRet=(prices.SPY-spyBase)/spyBase*100;
+      const sE=document.getElementById("s-spy");sE.textContent=pct(spyRet);sE.classList.add(cls(spyRet));
+    }
+    const stale = asOf && (Date.now()-new Date(asOf).getTime() > 4*864e5);
+    u.textContent = "Prices as of "+(asOf||"last close")+", updated daily after market close."+(stale?" Showing last verified prices (update delayed).":"");
+    if(stale) u.classList.add("stale");
+  }
+
+  body.querySelectorAll(".rowbtn").forEach(btn=>{
+    const toggle=()=>{
+      const d=body.querySelector(`.detail[data-d="${btn.dataset.i}"]`);
+      const open=d.classList.toggle("show");
+      btn.classList.toggle("open",open);
+      btn.setAttribute("aria-expanded",open);
+    };
+    btn.addEventListener("click",toggle);
+    btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
+  });
+}
+
+loadQuotes().then(({prices,asOf,base})=>render(prices,asOf,base));
+</script>
+</body>
+</html>

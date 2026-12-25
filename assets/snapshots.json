@@ -1,8 +1,0 @@
-{
-  "baseline": { "date": "2026-07-09", "portfolio": 102781.80, "spy": 751.16 },
-  "snapshots": [
-    { "date": "2026-07-09", "label": "Jul 9", "portfolio": 102781.80, "spy": 751.16 },
-    { "date": "2026-07-23", "label": "Jul 23", "portfolio": 100812.73, "spy": 738.92 },
-    { "date": "2026-07-30", "label": "Jul 30", "portfolio": 103423.54, "spy": 769.41 }
-  ]
-}
