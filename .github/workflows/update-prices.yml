@@ -20,6 +20,8 @@ jobs:
           node-version: "20"
       - name: Fetch closing prices
         run: node scripts/update-prices.mjs
+      - name: Verify July 9 historical prices (staging investigation)
+        run: node scripts/verify-jul9.mjs
       - name: Commit updated prices
         run: |
           git config user.name "money-minded-bot"
