@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<!--
+  NEW ARTICLE TEMPLATE. To publish a new article:
+  1. Copy this file to  articles/<slug>/index.html
+  2. Replace every {{...}} placeholder below.
+  3. Remove this comment and the noindex meta tag above.
+  4. Add a link to it on the homepage (index.html) article list.
+  The Open Graph block and the Share / Copy link row are already included,
+  so every new article gets LinkedIn-friendly previews and sharing automatically.
+  URLs end with a slash, e.g. https://moneyminded.it.com/articles/<slug>/
+-->
+<title>{{TITLE}} · Money Minded</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Money Minded">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://moneyminded.it.com/articles/{{SLUG}}/">
+<meta property="og:image" content="https://moneyminded.it.com/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Neikita Pol">
+<meta property="article:published_time" content="{{YYYY-MM-DD}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="https://moneyminded.it.com/assets/og-default.png">
+<link rel="canonical" href="https://moneyminded.it.com/articles/{{SLUG}}/">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">Money Minded</a>
+  <p class="site-sub">Investing notes by Neikita Pol.</p>
+  <nav class="mainnav">
+    <a href="/" class="active">Articles</a>
+    <a href="/portfolio/">Portfolio</a>
+    <a href="/about/">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <article class="post">
+    <div class="meta">{{MONTH YEAR}} &middot; By Neikita Pol</div>
+    <h1>{{TITLE}}</h1>
+
+    <p>{{First paragraph...}}</p>
+
+    <div class="share-row" data-share>
+      <a class="share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmoneyminded.it.com%2Farticles%2F{{SLUG}}%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.8-1.95 3.7-1.95 3.96 0 4.7 2.45 4.7 5.64V21h-4v-5.3c0-1.26-.02-2.9-1.76-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg> Share on LinkedIn &#8599;</a>
+      <span class="share-sep">|</span>
+      <button class="share-copy" type="button">Copy link</button>
+      <span class="share-copied" hidden>Copied &#10003;</span>
+    </div>
+
+    <a class="backlink" href="/">&larr; Back to Articles</a>
+  </article>
+</div></main>
+
+<footer class="site-foot"><div class="wrap">
+  Simulated portfolio for educational purposes only. Nothing here constitutes investment advice.<br>
+  &copy; 2026 Money Minded &middot; Neikita Pol
+</div></footer>
+<script src="/assets/share.js" defer></script>
+</body>
+</html>

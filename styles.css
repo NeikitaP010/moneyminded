@@ -111,3 +111,21 @@ footer.site-foot{padding:34px 0 60px;border-top:1px solid var(--line);color:var(
   .dgrid{max-width:none}
   .detail>td{padding:0 0 16px}
 }
+
+/* LinkedIn connect link (About) */
+.connect{margin-top:24px}
+.connect a{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--accent);text-decoration:none}
+.connect a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.connect svg{width:16px;height:16px;flex:none}
+
+/* Article share row */
+.share-row{display:flex;align-items:center;gap:15px;margin:34px 0 2px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.share-row a,.share-row button{display:inline-flex;align-items:center;gap:7px;font:inherit;color:var(--accent);background:none;border:none;padding:0;cursor:pointer;text-decoration:none}
+.share-row a:hover,.share-row button:hover{text-decoration:underline}
+.share-row svg{width:15px;height:15px;flex:none}
+.share-sep{color:var(--line)}
+.share-copied{color:var(--muted);font-size:13px}
+
+/* Footer link (used once LinkedIn URL is added) */
+footer.site-foot a{color:var(--accent);text-decoration:none}
+footer.site-foot a:hover{text-decoration:underline}
