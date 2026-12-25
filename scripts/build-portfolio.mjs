@@ -157,7 +157,7 @@ ${watchRows}
 
 <footer class="site-foot"><div class="wrap">
   Simulated portfolio for educational purposes only. Nothing here constitutes investment advice.<br>
-  &copy; 2026 Money Minded &middot; Neikita Pol
+  &copy; 2026 Money Minded &middot; Neikita Pol &middot; <a href="https://www.linkedin.com/in/neikita-pol/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
 </div></footer>
 
 <script>
