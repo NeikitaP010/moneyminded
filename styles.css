@@ -72,6 +72,7 @@ table.pf thead th.watchcol{width:38%}
 .dgrid .dv{text-align:right;font-family:"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .note-h{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:14px 0 4px}
 .note-p{font-size:14.5px;color:var(--ink);max-width:560px}
+.note-date{color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;font-size:11px}
 
 /* Article page */
 article.post{max-width:660px}
