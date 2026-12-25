@@ -81,7 +81,8 @@ async function main(){
   const retCls = allHave ? cls((curTotal-INVESTED)/INVESTED) : "";
   const spyR = allHave ? pct((prices.SPY-spyBase)/spyBase*100) : "&mdash;";
   const spyCls = allHave ? cls((prices.SPY-spyBase)/spyBase) : "";
-  const updated = allHave ? `Prices as of ${asOf}, updated daily after market close.` : "Prices update daily after market close.";
+  const fmtDate = x => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x); if(!m) return x; const mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]; return `${mo} ${+m[3]}, ${m[1]}`; };
+  const updated = allHave ? `Prices update daily after the market closes (last updated ${fmtDate(asOf)}).` : "Prices update daily after the market closes.";
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -141,7 +142,7 @@ ${holdingRows}
     </tbody>
   </table>
   <p class="updated">${updated}</p>
-  <p class="updated">Each holding is simulated as a purchase at that stock's closing price on July 9, 2026 (the start date), with fixed share counts. Benchmark: S&amp;P 500 (SPY), measured over the same period from its July 9, 2026 close of ${money(spyBase)}. Portfolio and benchmark returns reflect price changes only. Both calculations exclude dividends.</p>
+  <p class="updated">Each stock is treated as if I bought it at its July 9, 2026 closing price and held a fixed number of shares. I compare my portfolio against the S&amp;P 500 (SPY) over the same period, starting from its July 9 close of ${money(spyBase)}. Both figures are based on price changes only and leave out dividends.</p>
 
   <h2 class="sec watchlist-head">My Watchlist</h2>
   <p class="pf-intro">Companies I'm researching before deciding whether to invest. They are not part of the portfolio above and are excluded from its value and returns.</p>
