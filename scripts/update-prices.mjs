@@ -1,53 +1,45 @@
-// Fetch end-of-day closing prices from Stooq (keyless, no API credentials) and
-// write assets/quotes.json. The static site reads that file; this script runs
-// only on GitHub's servers via the scheduled Action, never in the browser.
+// Fetch end-of-day closing prices (keyless, no API credentials) and write
+// assets/quotes.json. Runs only on GitHub's servers via the scheduled Action,
+// never in the browser. Source: Yahoo Finance v8 chart endpoint.
 import { writeFile } from "node:fs/promises";
 
-const SYMS = {
-  CMG: "cmg.us", NKE: "nke.us", SBUX: "sbux.us", MCD: "mcd.us",
-  AAPL: "aapl.us", COST: "cost.us", V: "v.us", DIS: "dis.us", SPY: "spy.us",
-};
-const SPY_BASELINE = 751.16;        // SPY close on the portfolio start date
+const SYMS = ["CMG", "NKE", "SBUX", "MCD", "AAPL", "COST", "V", "DIS", "SPY"];
+const SPY_BASELINE = 751.16;          // SPY close on the portfolio start date
 const SPY_BASELINE_DATE = "2026-07-09";
+const UA = "Mozilla/5.0 (compatible; moneyminded-price-bot)";
 
-const url = "https://stooq.com/q/l/?s=" + Object.values(SYMS).join(",") + "&f=sd2t2ohlcv&h&e=csv";
-
-function parseCSV(text) {
-  const lines = text.trim().split(/\r?\n/);
-  const header = lines[0].split(",").map((s) => s.trim().toLowerCase());
-  const iSym = header.indexOf("symbol"), iDate = header.indexOf("date"), iClose = header.indexOf("close");
-  const out = {};
-  let asOf = null;
-  for (const line of lines.slice(1)) {
-    const c = line.split(",");
-    const sym = (c[iSym] || "").trim().toLowerCase();
-    const close = parseFloat(c[iClose]);
-    const date = (c[iDate] || "").trim();
-    if (sym && Number.isFinite(close)) out[sym] = close;
-    if (date && date !== "N/D") asOf = date;
-  }
-  return { out, asOf };
+async function fetchQuote(sym) {
+  const u = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=5d`;
+  const res = await fetch(u, { headers: { "User-Agent": UA } });
+  if (!res.ok) throw new Error(`${sym} HTTP ${res.status}`);
+  const j = await res.json();
+  const meta = j?.chart?.result?.[0]?.meta;
+  const price = meta?.regularMarketPrice;
+  if (!Number.isFinite(price)) throw new Error(`${sym} no price in response`);
+  return { price, time: meta.regularMarketTime };
 }
 
 async function main() {
-  const res = await fetch(url, { headers: { "User-Agent": "moneyminded-price-bot" } });
-  if (!res.ok) throw new Error("Stooq HTTP " + res.status);
-  const text = await res.text();
-  const { out, asOf } = parseCSV(text);
-
   const prices = {};
-  for (const [SYM, stooq] of Object.entries(SYMS)) {
-    if (Number.isFinite(out[stooq])) prices[SYM] = out[stooq];
+  let asOf = null;
+  const errs = [];
+  for (const sym of SYMS) {
+    try {
+      const { price, time } = await fetchQuote(sym);
+      prices[sym] = Math.round(price * 100) / 100;
+      if (time) asOf = new Date(time * 1000).toISOString().slice(0, 10);
+    } catch (e) {
+      errs.push(String(e.message || e));
+    }
   }
-  const got = Object.keys(prices).length;
-  if (got === 0) throw new Error("No prices parsed from Stooq response:\n" + text.slice(0, 500));
-  if (got < Object.keys(SYMS).length) {
-    console.error(`Warning: parsed ${got}/${Object.keys(SYMS).length} symbols`);
+  if (Object.keys(prices).length === 0) {
+    throw new Error("No prices fetched. Errors: " + errs.join("; "));
   }
+  if (errs.length) console.error("Partial fetch:", errs.join("; "));
 
   const data = {
     asOf: asOf || new Date().toISOString().slice(0, 10),
-    source: "Stooq (end-of-day close)",
+    source: "Yahoo Finance (regular market close)",
     prices,
     spyBaseline: SPY_BASELINE,
     spyBaselineDate: SPY_BASELINE_DATE,
