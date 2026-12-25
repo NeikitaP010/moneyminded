@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio · Money Minded</title>
-<meta name="claude:search" content="The Portfolio page of Money Minded, a high school student investing site by Neikita Pol. It shows a simulated eight-stock paper portfolio started July 2026: a four-metric summary (invested, current value, price return, S&P 500 return) and a holdings table with ticker, buy price, current price, gain or loss, and a one-line question she is watching. Rows expand to reveal purchase details and her reasoning (why she invested, what could go wrong, what would change her mind). Below is a watchlist of two companies she is researching, Microsoft and Nvidia, also expandable. Prices update daily from an automated feed. Clean, light, forest-green accents.">
+<meta name="claude:search" content="The Portfolio page of Money Minded, a high school student investing site by Neikita Pol. It shows a simulated eight-stock paper portfolio started July 2026: a four-metric summary (invested, current value, price return, S&P 500 return) and a holdings table with ticker, buy price, current price, gain or loss, and a one-line question she is watching. Rows expand to reveal purchase details and her reasoning. Below is a watchlist of two companies she is researching, Microsoft and Nvidia, also expandable. Prices update daily from an automated feed and are rendered into the page. Clean, light, forest-green accents.">
 <meta name="description" content="Neikita Pol's simulated eight-stock paper portfolio and a short watchlist: holdings, performance against the S&P 500, and the reasoning behind each position.">
 <link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -26,9 +27,9 @@
 
   <div class="summary">
     <div class="metric"><span class="mlabel">Invested</span><span class="mval">$101,939.28</span></div>
-    <div class="metric"><span class="mlabel">Current Value</span><span class="mval" id="s-current">&mdash;</span></div>
-    <div class="metric"><span class="mlabel">Price Return</span><span class="mval" id="s-return">&mdash;</span></div>
-    <div class="metric"><span class="mlabel">S&amp;P 500 (SPY)</span><span class="mval" id="s-spy">&mdash;</span></div>
+    <div class="metric"><span class="mlabel">Current Value</span><span class="mval">$112,634.74</span></div>
+    <div class="metric"><span class="mlabel">Price Return</span><span class="mval pos">+10.49%</span></div>
+    <div class="metric"><span class="mlabel">S&amp;P 500 (SPY)</span><span class="mval neg">-1.53%</span></div>
   </div>
 
   <table class="pf">
@@ -37,9 +38,186 @@
       <th class="num">Bought at</th><th class="num">Current</th><th class="num">Gain/Loss</th>
       <th class="watchcol">What I'm watching</th>
     </tr></thead>
-    <tbody id="pfbody"></tbody>
+    <tbody id="pfbody">
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Chipotle</span></td>
+          <td><span class="tk">CMG</span></td>
+          <td class="num" data-label="Bought at">$34.60</td>
+          <td class="num" data-label="Current">$37.17</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$938.05 (+7.43%)</span></td>
+          <td class="watch">Can it raise prices without losing customers?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">365</span>
+            <span class="dk">Purchase price</span><span class="dv">$34.60</span>
+            <span class="dk">Original investment</span><span class="dv">$12,629.00</span>
+            <span class="dk">Current market value</span><span class="dv">$13,567.05</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$938.05</span>
+            <span class="dk">Portfolio weight</span><span class="dv">12.05%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">I wanted to test Chipotle's pricing power: whether it can keep raising prices without driving customers away. The real test is transactions and average spend per order, not just total revenue. Its Chipotlanes could also help new restaurants serve more people and protect margins.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">If higher prices start pushing customers away, transactions slow down even if each order is larger, and growth stalls.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">If transaction growth keeps weakening over several quarters while price increases carry the revenue, I'd take that as pricing power fading and reassess.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Nike</span></td>
+          <td><span class="tk">NKE</span></td>
+          <td class="num" data-label="Bought at">$42.78</td>
+          <td class="num" data-label="Current">$33.29</td>
+          <td class="num" data-label="Gain/Loss"><span class="neg">−$2,752.10 (-22.18%)</span></td>
+          <td class="watch">Can Nike recover sales without relying on discounts?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">290</span>
+            <span class="dk">Purchase price</span><span class="dv">$42.78</span>
+            <span class="dk">Original investment</span><span class="dv">$12,406.20</span>
+            <span class="dk">Current market value</span><span class="dv">$9,654.10</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv neg">−$2,752.10</span>
+            <span class="dk">Portfolio weight</span><span class="dv">8.57%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">Nike has struggled, but selling more directly through its own stores and app, and clearing out excess inventory, could rebuild its gross margins. I'm particularly interested in whether Nike can recover sales in China.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">China demand stays weak, or the inventory cleanup takes far longer than expected to reach margins.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">If another couple of quarters pass and gross margins still aren't recovering, the turnaround probably isn't working.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Starbucks</span></td>
+          <td><span class="tk">SBUX</span></td>
+          <td class="num" data-label="Bought at">$106.41</td>
+          <td class="num" data-label="Current">$106.66</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$30.00 (+0.23%)</span></td>
+          <td class="watch">Are customers coming back?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">120</span>
+            <span class="dk">Purchase price</span><span class="dv">$106.41</span>
+            <span class="dk">Original investment</span><span class="dv">$12,769.20</span>
+            <span class="dk">Current market value</span><span class="dv">$12,799.20</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$30.00</span>
+            <span class="dk">Portfolio weight</span><span class="dv">11.36%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">New leadership's “Back to Starbucks” plan aimed to simplify the menu and stores and speed up service. I thought if it worked, customer visits and the stock could recover.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">The improvement stalls and customers stop coming back before the improvements last long enough to make a difference.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">So far the latest results show signs of improvement, with recent comparable-sales and transaction growth. I'd reassess if that momentum reverses and transactions start shrinking again.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">McDonald's</span></td>
+          <td><span class="tk">MCD</span></td>
+          <td class="num" data-label="Bought at">$276.49</td>
+          <td class="num" data-label="Current">$287.03</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$484.84 (+3.81%)</span></td>
+          <td class="watch">Will customers stay loyal as prices rise?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">46</span>
+            <span class="dk">Purchase price</span><span class="dv">$276.49</span>
+            <span class="dk">Original investment</span><span class="dv">$12,718.54</span>
+            <span class="dk">Current market value</span><span class="dv">$13,203.38</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$484.84</span>
+            <span class="dk">Portfolio weight</span><span class="dv">11.72%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">I bought McDonald's as a steady comparison for Chipotle and Starbucks. It's large and established, so it helps me judge whether my riskier restaurant bets are genuinely outperforming or just moving with the industry.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">Affordability is a real pressure: if value customers feel prices are too high, visits can decline. As a benchmark, it could also just track the industry and teach me little, or quietly beat the turnaround bets I was more excited about.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">I'd reconsider it as my benchmark if it started moving for reasons specific to McDonald's, like a sustained drop in customer visits, rather than tracking the industry.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Apple</span></td>
+          <td><span class="tk">AAPL</span></td>
+          <td class="num" data-label="Bought at">$316.22</td>
+          <td class="num" data-label="Current">$345.67</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$1,266.35 (+9.31%)</span></td>
+          <td class="watch">Can services keep growing if iPhone sales slow down?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">43</span>
+            <span class="dk">Purchase price</span><span class="dv">$316.22</span>
+            <span class="dk">Original investment</span><span class="dv">$13,597.46</span>
+            <span class="dk">Current market value</span><span class="dv">$14,863.81</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$1,266.35</span>
+            <span class="dk">Portfolio weight</span><span class="dv">13.20%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">I wanted to understand how Apple could keep growing even if people started replacing their iPhones less frequently. Its high-margin Services business (the App Store, iCloud, subscriptions) was one of the reasons I was interested. It's also one of the more established companies in my portfolio.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">If iPhone sales did slow, Services growth might not be enough to offset it, or regulation could force App Store changes that hurt Services revenue.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">If Services growth stalls, or a regulatory change meaningfully cuts App Store revenue, the main reason I own it weakens.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Costco</span></td>
+          <td><span class="tk">COST</span></td>
+          <td class="num" data-label="Bought at">$912.97</td>
+          <td class="num" data-label="Current">$1,051.81</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$1,943.76 (+15.21%)</span></td>
+          <td class="watch">Will members keep renewing?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">14</span>
+            <span class="dk">Purchase price</span><span class="dv">$912.97</span>
+            <span class="dk">Original investment</span><span class="dv">$12,781.58</span>
+            <span class="dk">Current market value</span><span class="dv">$14,725.34</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$1,943.76</span>
+            <span class="dk">Portfolio weight</span><span class="dv">13.07%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">Costco earns much of its profit from membership fees, and renewal rates are very high, which makes it unusually steady. It was also my most expensive stock per share, which taught me that a high share price doesn't necessarily mean high risk.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">Investors already expect a lot from Costco, so even a small slip in renewals or comparable sales could knock the stock down.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">If the renewal rate falls or comparable sales slow, the “steady and reliable” part of my reasoning stops holding, and the high valuation gets harder to justify.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Visa</span></td>
+          <td><span class="tk">V</span></td>
+          <td class="num" data-label="Bought at">$348.20</td>
+          <td class="num" data-label="Current">$447.41</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$3,571.56 (+28.49%)</span></td>
+          <td class="watch">Can digital payments keep growing despite new competitors?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">36</span>
+            <span class="dk">Purchase price</span><span class="dv">$348.20</span>
+            <span class="dk">Original investment</span><span class="dv">$12,535.20</span>
+            <span class="dk">Current market value</span><span class="dv">$16,106.76</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$3,571.56</span>
+            <span class="dk">Portfolio weight</span><span class="dv">14.30%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">Visa runs one of the networks that move card payments, and earns fees for processing and for access to that network, without lending money or taking the risk that borrowers don't repay. (It doesn't collect the interchange fees that flow between banks.) As people shift from cash to cards, that fee-based volume should keep growing.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">Regulators cap the fees Visa can charge, or new payment systems let people pay in ways that bypass its network.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">If alternative networks start taking real market share, or new rules cut Visa's processing and network fees, the growth story weakens.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Disney</span></td>
+          <td><span class="tk">DIS</span></td>
+          <td class="num" data-label="Bought at">$96.17</td>
+          <td class="num" data-label="Current">$136.27</td>
+          <td class="num" data-label="Gain/Loss"><span class="pos">+$5,213.00 (+41.70%)</span></td>
+          <td class="watch">Can streaming become consistently profitable?</td>
+        </tr>
+        <tr class="detail"><td colspan="6">
+          <div class="dgrid">
+            <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
+            <span class="dk">Shares</span><span class="dv">130</span>
+            <span class="dk">Purchase price</span><span class="dv">$96.17</span>
+            <span class="dk">Original investment</span><span class="dv">$12,502.10</span>
+            <span class="dk">Current market value</span><span class="dv">$17,715.10</span>
+            <span class="dk">Dollar gain/loss</span><span class="dv pos">+$5,213.00</span>
+            <span class="dk">Portfolio weight</span><span class="dv">15.73%</span>
+          </div>
+          <div class="note-h">Why I invested</div><p class="note-p">I thought Disney's streaming (Disney+ and Hulu) was close to turning consistently profitable after years of losses, and its theme parks have strong pricing power. The combination looked like a turnaround.</p>
+          <div class="note-h">What could go wrong</div><p class="note-p">Heavy spending on new shows and movies eats into streaming profit, and the changing cost of producing movies and shows makes the segment's earnings hard to predict.</p>
+          <div class="note-h">What would change my mind <span class="note-date">&middot; December 2026</span></div><p class="note-p">Disney has shown that streaming can be profitable. I'm now interested in whether it can maintain that profitability while continuing to invest in new content. I'd reassess if rising costs begin to hurt the overall entertainment business. (Disney has also said it will stop reporting streaming profit on its own, so I'll watch the entertainment segment overall.)</p>
+        </td></tr>
+    </tbody>
   </table>
-  <p class="updated" id="updated">Prices update daily after market close. Awaiting first update.</p>
+  <p class="updated">Prices as of 2026-12-24, updated daily after market close.</p>
   <p class="updated">Each holding is simulated as a purchase at that stock's closing price on July 9, 2026 (the start date), with fixed share counts. Benchmark: S&amp;P 500 (SPY), measured over the same period from its July 9, 2026 close of $751.71. Portfolio and benchmark returns reflect price changes only. Both calculations exclude dividends.</p>
 
   <h2 class="sec watchlist-head">My Watchlist</h2>
@@ -48,7 +226,30 @@
     <thead><tr>
       <th>Company</th><th>Ticker</th><th class="num">Current</th><th class="watchcol">What I'm watching</th>
     </tr></thead>
-    <tbody id="wlbody"></tbody>
+    <tbody id="wlbody">
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">Microsoft</span></td>
+          <td><span class="tk">MSFT</span></td>
+          <td class="num" data-label="Current">$466.63</td>
+          <td class="watch">Can Microsoft turn its AI spending into sustainable profits?</td>
+        </tr>
+        <tr class="detail"><td colspan="4">
+          <div class="note-h">Why I'm interested</div><p class="note-p">Microsoft is spending enormous amounts building AI data centers. I want to understand whether that turns into durable, high-margin profit through Azure and Copilot, or just raises costs.</p>
+          <div class="note-h">What concerns me</div><p class="note-p">The capital spending on AI infrastructure could outpace the profit it generates, at least for a while.</p>
+          <div class="note-h">What would make me consider investing <span class="note-date">&middot; December 2026</span></div><p class="note-p">Clear evidence that AI products are driving sustained revenue and margin growth that justifies the spending.</p>
+        </td></tr>
+        <tr class="row rowbtn" role="button" tabindex="0" aria-expanded="false">
+          <td class="cocell"><span class="caret">&#9656;</span> <span class="co">NVIDIA</span></td>
+          <td><span class="tk">NVDA</span></td>
+          <td class="num" data-label="Current">$141.83</td>
+          <td class="watch">Can demand for AI chips keep growing as competition increases?</td>
+        </tr>
+        <tr class="detail"><td colspan="4">
+          <div class="note-h">Why I'm interested</div><p class="note-p">NVIDIA's chips power most AI computing right now, so it sits at the center of the AI build-out.</p>
+          <div class="note-h">What concerns me</div><p class="note-p">Competition is rising, and a slowdown in AI infrastructure spending would hit it hard, since so much of its growth leans on a few big customers.</p>
+          <div class="note-h">What would make me consider investing <span class="note-date">&middot; December 2026</span></div><p class="note-p">Signs it can stay ahead of competitors, in demand, software (CUDA), and margins, even as competition grows.</p>
+        </td></tr>
+    </tbody>
   </table>
 </div></main>
 
@@ -58,175 +259,21 @@
 </div></footer>
 
 <script>
-// Eight holdings. Buy price = verified July 9, 2026 closing price; cost = shares x buy.
-const HOLDINGS = [
-  {sym:"CMG", name:"Chipotle", shares:365, buy:34.60, cost:12629.00,
-   watch:"Can it raise prices without losing customers?",
-   why:"I wanted to test Chipotle's pricing power: whether it can keep raising prices without driving customers away. The real test is transactions and average spend per order, not just total revenue. Its Chipotlanes could also help new restaurants serve more people and protect margins.",
-   risk:"If higher prices start pushing customers away, transactions slow down even if each order is larger, and growth stalls.",
-   change:"If transaction growth keeps weakening over several quarters while price increases carry the revenue, I'd take that as pricing power fading and reassess."},
-  {sym:"NKE", name:"Nike", shares:290, buy:42.78, cost:12406.20,
-   watch:"Can Nike recover sales without relying on discounts?",
-   why:"Nike has struggled, but selling more directly through its own stores and app, and clearing out excess inventory, could rebuild its gross margins. I'm particularly interested in whether Nike can recover sales in China.",
-   risk:"China demand stays weak, or the inventory cleanup takes far longer than expected to reach margins.",
-   change:"If another couple of quarters pass and gross margins still aren't recovering, the turnaround probably isn't working."},
-  {sym:"SBUX", name:"Starbucks", shares:120, buy:106.41, cost:12769.20,
-   watch:"Are customers coming back?",
-   why:"New leadership's \u201cBack to Starbucks\u201d plan aimed to simplify the menu and stores and speed up service. I thought if it worked, customer visits and the stock could recover.",
-   risk:"The improvement stalls and customers stop coming back before the improvements last long enough to make a difference.",
-   change:"So far the latest results show signs of improvement, with recent comparable-sales and transaction growth. I'd reassess if that momentum reverses and transactions start shrinking again."},
-  {sym:"MCD", name:"McDonald's", shares:46, buy:276.49, cost:12718.54,
-   watch:"Will customers stay loyal as prices rise?",
-   why:"I bought McDonald's as a steady comparison for Chipotle and Starbucks. It's large and established, so it helps me judge whether my riskier restaurant bets are genuinely outperforming or just moving with the industry.",
-   risk:"Affordability is a real pressure: if value customers feel prices are too high, visits can decline. As a benchmark, it could also just track the industry and teach me little, or quietly beat the turnaround bets I was more excited about.",
-   change:"I'd reconsider it as my benchmark if it started moving for reasons specific to McDonald's, like a sustained drop in customer visits, rather than tracking the industry."},
-  {sym:"AAPL", name:"Apple", shares:43, buy:316.22, cost:13597.46,
-   watch:"Can services keep growing if iPhone sales slow down?",
-   why:"I wanted to understand how Apple could keep growing even if people started replacing their iPhones less frequently. Its high-margin Services business (the App Store, iCloud, subscriptions) was one of the reasons I was interested. It's also one of the more established companies in my portfolio.",
-   risk:"If iPhone sales did slow, Services growth might not be enough to offset it, or regulation could force App Store changes that hurt Services revenue.",
-   change:"If Services growth stalls, or a regulatory change meaningfully cuts App Store revenue, the main reason I own it weakens."},
-  {sym:"COST", name:"Costco", shares:14, buy:912.97, cost:12781.58,
-   watch:"Will members keep renewing?",
-   why:"Costco earns much of its profit from membership fees, and renewal rates are very high, which makes it unusually steady. It was also my most expensive stock per share, which taught me that a high share price doesn't necessarily mean high risk.",
-   risk:"Investors already expect a lot from Costco, so even a small slip in renewals or comparable sales could knock the stock down.",
-   change:"If the renewal rate falls or comparable sales slow, the \u201csteady and reliable\u201d part of my reasoning stops holding, and the high valuation gets harder to justify."},
-  {sym:"V", name:"Visa", shares:36, buy:348.20, cost:12535.20,
-   watch:"Can digital payments keep growing despite new competitors?",
-   why:"Visa runs one of the networks that move card payments, and earns fees for processing and for access to that network, without lending money or taking the risk that borrowers don't repay. (It doesn't collect the interchange fees that flow between banks.) As people shift from cash to cards, that fee-based volume should keep growing.",
-   risk:"Regulators cap the fees Visa can charge, or new payment systems let people pay in ways that bypass its network.",
-   change:"If alternative networks start taking real market share, or new rules cut Visa's processing and network fees, the growth story weakens."},
-  {sym:"DIS", name:"Disney", shares:130, buy:96.17, cost:12502.10,
-   watch:"Can streaming become consistently profitable?",
-   why:"I thought Disney's streaming (Disney+ and Hulu) was close to turning consistently profitable after years of losses, and its theme parks have strong pricing power. The combination looked like a turnaround.",
-   risk:"Heavy spending on new shows and movies eats into streaming profit, and the changing cost of producing movies and shows makes the segment's earnings hard to predict.",
-   change:"Disney has shown that streaming can be profitable. I'm now interested in whether it can maintain that profitability while continuing to invest in new content. I'd reassess if rising costs begin to hurt the overall entertainment business. (Disney has also said it will stop reporting streaming profit on its own, so I'll watch the entertainment segment overall.)"},
-];
-const INVESTED = 101939.28;
-
-const WATCHLIST = [
-  {sym:"MSFT", name:"Microsoft",
-   watch:"Can Microsoft turn its AI spending into sustainable profits?",
-   interested:"Microsoft is spending enormous amounts building AI data centers. I want to understand whether that turns into durable, high-margin profit through Azure and Copilot, or just raises costs.",
-   concern:"The capital spending on AI infrastructure could outpace the profit it generates, at least for a while.",
-   consider:"Clear evidence that AI products are driving sustained revenue and margin growth that justifies the spending."},
-  {sym:"NVDA", name:"NVIDIA",
-   watch:"Can demand for AI chips keep growing as competition increases?",
-   interested:"NVIDIA's chips power most AI computing right now, so it sits at the center of the AI build-out.",
-   concern:"Competition is rising, and a slowdown in AI infrastructure spending would hit it hard, since so much of its growth leans on a few big customers.",
-   consider:"Signs it can stay ahead of competitors, in demand, software (CUDA), and margins, even as competition grows."},
-];
-
-const CRIT_DATE = "December 2026";
-
-const money = n => "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const signMoney = n => (n>=0?"+":"\u2212")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const pct = n => (n>=0?"+":"")+n.toFixed(2)+"%";
-const cls = n => n>=0?"pos":"neg";
-
-async function loadQuotes(){
-  try{
-    const r = await fetch("/assets/quotes.json",{cache:"no-store"});
-    if(!r.ok) throw 0;
-    const j = await r.json();
-    return {prices:j.prices||{}, asOf:j.asOf||null, base:j.spyBaseline||751.71};
-  }catch(e){ return {prices:{}, asOf:null, base:751.71}; }
-}
-
-function wireExpand(tbody){
-  tbody.querySelectorAll(".rowbtn").forEach(btn=>{
+// Progressive enhancement: content is already in the HTML. This only collapses
+// the detail rows and toggles them on click. Without JS, all notes stay visible.
+document.querySelectorAll("tbody").forEach(tb=>{
+  const btns=[...tb.querySelectorAll(".rowbtn")];
+  btns.forEach((btn)=>{
+    const detail=btn.nextElementSibling;
     const toggle=()=>{
-      const d=tbody.querySelector(`.detail[data-d="${btn.dataset.i}"]`);
-      const open=d.classList.toggle("show");
+      const open=detail.classList.toggle("show");
       btn.classList.toggle("open",open);
       btn.setAttribute("aria-expanded",open);
     };
     btn.addEventListener("click",toggle);
     btn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}});
   });
-}
-
-function render(prices, asOf, spyBase){
-  const body = document.getElementById("pfbody");
-  let curTotal = 0;
-  const rows = HOLDINGS.map((h,i)=>{
-    const q = prices[h.sym];
-    const have = typeof q === "number";
-    const mv = have ? q*h.shares : null;
-    if(have) curTotal += mv;
-    const gl = have ? mv - h.cost : null;
-    const glp = have ? gl/h.cost*100 : null;
-    return {h,i,have,q,mv,gl,glp};
-  });
-  const allHave = rows.every(r=>r.have);
-
-  body.innerHTML = rows.map(r=>{
-    const h=r.h;
-    const curTxt = r.have ? money(r.q) : "<span class='pend'>&mdash;</span>";
-    const glTxt = r.have ? `<span class="${cls(r.gl)}">${signMoney(r.gl)} (${pct(r.glp)})</span>` : "<span class='pend'>&mdash;</span>";
-    const weight = (r.have && curTotal>0) ? pct(r.mv/curTotal*100).replace("+","")
-                                          : pct(h.cost/INVESTED*100).replace("+","")+" (at cost)";
-    return `
-    <tr class="row rowbtn" data-i="${r.i}" role="button" tabindex="0" aria-expanded="false">
-      <td class="cocell"><span class="caret">&#9656;</span> <span class="co">${h.name}</span></td>
-      <td><span class="tk">${h.sym}</span></td>
-      <td class="num" data-label="Bought at">${money(h.buy)}</td>
-      <td class="num" data-label="Current">${curTxt}</td>
-      <td class="num" data-label="Gain/Loss">${glTxt}</td>
-      <td class="watch">${h.watch}</td>
-    </tr>
-    <tr class="detail" data-d="${r.i}"><td colspan="6">
-      <div class="dgrid">
-        <span class="dk">Purchase date</span><span class="dv">Jul 9, 2026</span>
-        <span class="dk">Shares</span><span class="dv">${h.shares}</span>
-        <span class="dk">Purchase price</span><span class="dv">${money(h.buy)}</span>
-        <span class="dk">Original investment</span><span class="dv">${money(h.cost)}</span>
-        <span class="dk">Current market value</span><span class="dv">${r.have?money(r.mv):"&mdash;"}</span>
-        <span class="dk">Dollar gain/loss</span><span class="dv ${r.have?cls(r.gl):""}">${r.have?signMoney(r.gl):"&mdash;"}</span>
-        <span class="dk">Portfolio weight</span><span class="dv">${weight}</span>
-      </div>
-      <div class="note-h">Why I invested</div><p class="note-p">${h.why}</p>
-      <div class="note-h">What could go wrong</div><p class="note-p">${h.risk}</p>
-      <div class="note-h">What would change my mind <span class="note-date">&middot; ${CRIT_DATE}</span></div><p class="note-p">${h.change}</p>
-    </td></tr>`;
-  }).join("");
-  wireExpand(body);
-
-  // Watchlist (expandable; excluded from portfolio value and returns)
-  const wl = document.getElementById("wlbody");
-  wl.innerHTML = WATCHLIST.map((w,i)=>{
-    const q = prices[w.sym];
-    const cur = typeof q === "number" ? money(q) : "<span class='pend'>&mdash;</span>";
-    return `
-    <tr class="row rowbtn" data-i="${i}" role="button" tabindex="0" aria-expanded="false">
-      <td class="cocell"><span class="caret">&#9656;</span> <span class="co">${w.name}</span></td>
-      <td><span class="tk">${w.sym}</span></td>
-      <td class="num" data-label="Current">${cur}</td>
-      <td class="watch">${w.watch}</td>
-    </tr>
-    <tr class="detail" data-d="${i}"><td colspan="4">
-      <div class="note-h">Why I'm interested</div><p class="note-p">${w.interested}</p>
-      <div class="note-h">What concerns me</div><p class="note-p">${w.concern}</p>
-      <div class="note-h">What would make me consider investing <span class="note-date">&middot; ${CRIT_DATE}</span></div><p class="note-p">${w.consider}</p>
-    </td></tr>`;
-  }).join("");
-  wireExpand(wl);
-
-  const u = document.getElementById("updated");
-  if(allHave){
-    const ret=(curTotal-INVESTED)/INVESTED*100;
-    document.getElementById("s-current").textContent=money(curTotal);
-    const rE=document.getElementById("s-return");rE.textContent=pct(ret);rE.classList.add(cls(ret));
-    if(typeof prices.SPY==="number"){
-      const spyRet=(prices.SPY-spyBase)/spyBase*100;
-      const sE=document.getElementById("s-spy");sE.textContent=pct(spyRet);sE.classList.add(cls(spyRet));
-    }
-    const stale = asOf && (Date.now()-new Date(asOf).getTime() > 4*864e5);
-    u.textContent = "Prices as of "+(asOf||"last close")+", updated daily after market close."+(stale?" Showing last verified prices (update delayed).":"");
-    if(stale) u.classList.add("stale");
-  }
-}
-
-loadQuotes().then(({prices,asOf,base})=>render(prices,asOf,base));
+});
 </script>
 </body>
 </html>

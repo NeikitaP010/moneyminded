@@ -1,0 +1,61 @@
+// Single source of truth for the portfolio page content.
+// Buy price = verified July 9, 2026 closing price; cost = shares x buy.
+export const INVESTED = 101939.28;
+export const SPY_BASELINE = 751.71;         // verified SPY close on Jul 9, 2026
+export const CRIT_DATE = "December 2026";    // when the evaluation criteria were set
+
+export const HOLDINGS = [
+  {sym:"CMG", name:"Chipotle", shares:365, buy:34.60, cost:12629.00,
+   watch:"Can it raise prices without losing customers?",
+   why:"I wanted to test Chipotle's pricing power: whether it can keep raising prices without driving customers away. The real test is transactions and average spend per order, not just total revenue. Its Chipotlanes could also help new restaurants serve more people and protect margins.",
+   risk:"If higher prices start pushing customers away, transactions slow down even if each order is larger, and growth stalls.",
+   change:"If transaction growth keeps weakening over several quarters while price increases carry the revenue, I'd take that as pricing power fading and reassess."},
+  {sym:"NKE", name:"Nike", shares:290, buy:42.78, cost:12406.20,
+   watch:"Can Nike recover sales without relying on discounts?",
+   why:"Nike has struggled, but selling more directly through its own stores and app, and clearing out excess inventory, could rebuild its gross margins. I'm particularly interested in whether Nike can recover sales in China.",
+   risk:"China demand stays weak, or the inventory cleanup takes far longer than expected to reach margins.",
+   change:"If another couple of quarters pass and gross margins still aren't recovering, the turnaround probably isn't working."},
+  {sym:"SBUX", name:"Starbucks", shares:120, buy:106.41, cost:12769.20,
+   watch:"Are customers coming back?",
+   why:"New leadership's \u201cBack to Starbucks\u201d plan aimed to simplify the menu and stores and speed up service. I thought if it worked, customer visits and the stock could recover.",
+   risk:"The improvement stalls and customers stop coming back before the improvements last long enough to make a difference.",
+   change:"So far the latest results show signs of improvement, with recent comparable-sales and transaction growth. I'd reassess if that momentum reverses and transactions start shrinking again."},
+  {sym:"MCD", name:"McDonald's", shares:46, buy:276.49, cost:12718.54,
+   watch:"Will customers stay loyal as prices rise?",
+   why:"I bought McDonald's as a steady comparison for Chipotle and Starbucks. It's large and established, so it helps me judge whether my riskier restaurant bets are genuinely outperforming or just moving with the industry.",
+   risk:"Affordability is a real pressure: if value customers feel prices are too high, visits can decline. As a benchmark, it could also just track the industry and teach me little, or quietly beat the turnaround bets I was more excited about.",
+   change:"I'd reconsider it as my benchmark if it started moving for reasons specific to McDonald's, like a sustained drop in customer visits, rather than tracking the industry."},
+  {sym:"AAPL", name:"Apple", shares:43, buy:316.22, cost:13597.46,
+   watch:"Can services keep growing if iPhone sales slow down?",
+   why:"I wanted to understand how Apple could keep growing even if people started replacing their iPhones less frequently. Its high-margin Services business (the App Store, iCloud, subscriptions) was one of the reasons I was interested. It's also one of the more established companies in my portfolio.",
+   risk:"If iPhone sales did slow, Services growth might not be enough to offset it, or regulation could force App Store changes that hurt Services revenue.",
+   change:"If Services growth stalls, or a regulatory change meaningfully cuts App Store revenue, the main reason I own it weakens."},
+  {sym:"COST", name:"Costco", shares:14, buy:912.97, cost:12781.58,
+   watch:"Will members keep renewing?",
+   why:"Costco earns much of its profit from membership fees, and renewal rates are very high, which makes it unusually steady. It was also my most expensive stock per share, which taught me that a high share price doesn't necessarily mean high risk.",
+   risk:"Investors already expect a lot from Costco, so even a small slip in renewals or comparable sales could knock the stock down.",
+   change:"If the renewal rate falls or comparable sales slow, the \u201csteady and reliable\u201d part of my reasoning stops holding, and the high valuation gets harder to justify."},
+  {sym:"V", name:"Visa", shares:36, buy:348.20, cost:12535.20,
+   watch:"Can digital payments keep growing despite new competitors?",
+   why:"Visa runs one of the networks that move card payments, and earns fees for processing and for access to that network, without lending money or taking the risk that borrowers don't repay. (It doesn't collect the interchange fees that flow between banks.) As people shift from cash to cards, that fee-based volume should keep growing.",
+   risk:"Regulators cap the fees Visa can charge, or new payment systems let people pay in ways that bypass its network.",
+   change:"If alternative networks start taking real market share, or new rules cut Visa's processing and network fees, the growth story weakens."},
+  {sym:"DIS", name:"Disney", shares:130, buy:96.17, cost:12502.10,
+   watch:"Can streaming become consistently profitable?",
+   why:"I thought Disney's streaming (Disney+ and Hulu) was close to turning consistently profitable after years of losses, and its theme parks have strong pricing power. The combination looked like a turnaround.",
+   risk:"Heavy spending on new shows and movies eats into streaming profit, and the changing cost of producing movies and shows makes the segment's earnings hard to predict.",
+   change:"Disney has shown that streaming can be profitable. I'm now interested in whether it can maintain that profitability while continuing to invest in new content. I'd reassess if rising costs begin to hurt the overall entertainment business. (Disney has also said it will stop reporting streaming profit on its own, so I'll watch the entertainment segment overall.)"},
+];
+
+export const WATCHLIST = [
+  {sym:"MSFT", name:"Microsoft",
+   watch:"Can Microsoft turn its AI spending into sustainable profits?",
+   interested:"Microsoft is spending enormous amounts building AI data centers. I want to understand whether that turns into durable, high-margin profit through Azure and Copilot, or just raises costs.",
+   concern:"The capital spending on AI infrastructure could outpace the profit it generates, at least for a while.",
+   consider:"Clear evidence that AI products are driving sustained revenue and margin growth that justifies the spending."},
+  {sym:"NVDA", name:"NVIDIA",
+   watch:"Can demand for AI chips keep growing as competition increases?",
+   interested:"NVIDIA's chips power most AI computing right now, so it sits at the center of the AI build-out.",
+   concern:"Competition is rising, and a slowdown in AI infrastructure spending would hit it hard, since so much of its growth leans on a few big customers.",
+   consider:"Signs it can stay ahead of competitors, in demand, software (CUDA), and margins, even as competition grows."},
+];
