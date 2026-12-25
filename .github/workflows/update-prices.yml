@@ -18,13 +18,15 @@ jobs:
           node-version: "20"
       - name: Fetch closing prices
         run: node scripts/update-prices.mjs
-      - name: Commit updated prices
+      - name: Pre-render portfolio page
+        run: node scripts/build-portfolio.mjs
+      - name: Commit updated prices and page
         run: |
           git config user.name "money-minded-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/quotes.json
+          git add assets/quotes.json portfolio/index.html
           if git diff --staged --quiet; then
-            echo "No price change."
+            echo "No change."
           else
             git commit -m "Update portfolio prices ($(date -u +%Y-%m-%d))"
             git push

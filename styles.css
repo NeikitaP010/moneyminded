@@ -64,8 +64,10 @@ table.pf thead th.watchcol{width:38%}
 .rowbtn:hover .co{color:var(--accent)}
 .caret{display:inline-block;width:12px;color:var(--muted);transition:transform .15s}
 .open .caret{transform:rotate(90deg)}
-.detail{display:none}
-.detail.show{display:table-row}
+.detail{display:table-row}          /* visible without JS, so notes are always readable */
+.js .detail{display:none}           /* JS collapses them... */
+.js .detail.show{display:table-row} /* ...until a row is expanded */
+html:not(.js) .caret{display:none}
 .detail>td{padding:4px 12px 22px;background:var(--soft)}
 .dgrid{display:grid;grid-template-columns:1fr auto;gap:6px 24px;max-width:430px;font-size:13.5px;margin:14px 0 16px}
 .dgrid .dk{color:var(--muted)}
