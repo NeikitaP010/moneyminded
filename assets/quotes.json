@@ -1,18 +1,18 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-28",
   "source": "Yahoo Finance (regular market close)",
   "prices": {
-    "CMG": 37.17,
-    "NKE": 33.29,
-    "SBUX": 106.66,
-    "MCD": 287.03,
-    "AAPL": 345.67,
-    "COST": 1051.81,
-    "V": 447.41,
-    "DIS": 136.27,
-    "SPY": 740.23,
-    "MSFT": 466.63,
-    "NVDA": 141.83
+    "CMG": 36.84,
+    "NKE": 33.69,
+    "SBUX": 107.89,
+    "MCD": 287.81,
+    "AAPL": 343.76,
+    "COST": 1053.08,
+    "V": 447.08,
+    "DIS": 135.3,
+    "SPY": 738.58,
+    "MSFT": 463.73,
+    "NVDA": 141.85
   },
   "spyBaseline": 751.71,
   "spyBaselineDate": "2026-07-09"
