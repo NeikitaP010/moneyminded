@@ -129,3 +129,22 @@ footer.site-foot{padding:34px 0 60px;border-top:1px solid var(--line);color:var(
 /* Footer link (used once LinkedIn URL is added) */
 footer.site-foot a{color:var(--accent);text-decoration:none}
 footer.site-foot a:hover{text-decoration:underline}
+
+/* Article content: charts, tables, expandable math */
+article.post h3{font-size:17px;margin:24px 0 8px;font-weight:700}
+article.post figure.chart{margin:24px 0 20px}
+article.post figure.chart img{display:block;width:100%;height:auto}
+article.post figcaption{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:9px}
+article.post .table-wrap{overflow-x:auto;margin:16px 0 22px}
+article.post table.calc{width:100%;border-collapse:collapse;font-size:15px}
+article.post table.calc th,article.post table.calc td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+article.post table.calc thead th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+article.post table.calc td.num,article.post table.calc th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+article.post p.post-note{font-size:14.5px;color:var(--muted)}
+article.post p.download{font-size:15px;margin-top:22px}
+article.post details.math{margin:30px 0 6px;border-top:1px solid var(--line);padding-top:12px}
+article.post details.math>summary{font-size:21px;font-weight:700;cursor:pointer;list-style:none;color:var(--ink)}
+article.post details.math>summary::-webkit-details-marker{display:none}
+article.post details.math>summary::before{content:"+";color:var(--accent);font-weight:700;display:inline-block;width:20px}
+article.post details.math[open]>summary::before{content:"\2212"}
+article.post details.math[open]>summary{margin-bottom:6px}
